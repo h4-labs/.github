@@ -8,7 +8,7 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 |---|---|---|
 | [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.3.1` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action) and runtime middleware (Go + TypeScript) for schema pinning, canonical path containment, SSRF/redirect blocking, shell guards, and redacted OCSF 1.3 logs. |
 | [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.0` | Offline single-binary Go scanner and inline runtime security proxy for MCP servers. Audits local IDE/CLI configs and `SKILL.md` files, blocks rug-pulls, flag/SQL injection, and toxic tool flows, and emits hash-chained OCSF 1.3 + Sigma v2 telemetry. |
-| [`agentir`](https://github.com/h4-labs/agentir) | `v0.5.0` | Offline pure-Go (`CGO_ENABLED=0`) DFIR collector and SQLite3/WAL/freelist/rollback-journal carver for 16 AI coding agent ecosystems, with deterministic secret redaction, OCSF correlation, and zero-CDN HTML dossiers. |
+| [`agentir`](https://github.com/h4-labs/agentir) | `v0.5.1` | Offline pure-Go (`CGO_ENABLED=0`) DFIR collector and SQLite3/WAL/freelist/rollback-journal carver for 16 AI coding agent ecosystems, with deterministic secret redaction, OCSF correlation, and zero-CDN HTML dossiers. |
 | [`sigma-detection-lab`](https://github.com/h4-labs/sigma-detection-lab) | archived | Windows Sigma v2 detection rules compiled to Microsoft Sentinel KQL and tested against EVTX-ATTACK-SAMPLES captures. |
 
 ### Quick Install
@@ -24,7 +24,7 @@ scoop install h4-labs/agenttap h4-labs/agentir h4-labs/mcpguard
 
 # Go
 go install github.com/h4-labs/agenttap/cmd/agenttap@v0.7.0
-go install github.com/h4-labs/agentir/cmd/agentir@v0.5.0
+go install github.com/h4-labs/agentir/cmd/agentir@v0.5.1
 go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.3.1
 ```
 
