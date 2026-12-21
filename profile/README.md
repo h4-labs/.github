@@ -6,7 +6,7 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 
 | Repository | Version | Scope |
 |---|---|---|
-| [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.3.0` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action) and runtime middleware (Go + TypeScript) for schema pinning, canonical path containment, SSRF/redirect blocking, shell guards, and redacted OCSF 1.3 logs. |
+| [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.3.1` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action) and runtime middleware (Go + TypeScript) for schema pinning, canonical path containment, SSRF/redirect blocking, shell guards, and redacted OCSF 1.3 logs. |
 | [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.0` | Offline single-binary Go scanner and inline runtime security proxy for MCP servers. Audits local IDE/CLI configs and `SKILL.md` files, blocks rug-pulls, flag/SQL injection, and toxic tool flows, and emits hash-chained OCSF 1.3 + Sigma v2 telemetry. |
 | [`agentir`](https://github.com/h4-labs/agentir) | `v0.4.0` | Offline pure-Go (`CGO_ENABLED=0`) DFIR collector and SQLite3/WAL/freelist/rollback-journal carver for 10 AI coding agent ecosystems, with deterministic secret redaction, OCSF correlation, and zero-CDN HTML dossiers. |
 | [`sigma-detection-lab`](https://github.com/h4-labs/sigma-detection-lab) | archived | Windows Sigma v2 detection rules compiled to Microsoft Sentinel KQL and tested against EVTX-ATTACK-SAMPLES captures. |
@@ -34,6 +34,7 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@latest
 - [`Velocidex/SQLiteHunter#62`](https://github.com/Velocidex/SQLiteHunter/pull/62) — Add Chromium Browser Autofill Addresses rule for modern `Web Data` schema (`addresses` + `address_type_tokens`) and golden fixture (`#52`).
 - [`Velocidex/SQLiteHunter#63`](https://github.com/Velocidex/SQLiteHunter/pull/63) — Add Chromium Browser Login Data metadata rule (omits encrypted password blobs) and synthetic fixture (`#5`).
 - [`EricZimmerman/KapeFiles#1149`](https://github.com/EricZimmerman/KapeFiles/pull/1149) — Add `Zed.tkape` collection target and integrate into `AICodingAgents.tkape` (`v1.3`).
+- [`tclahr/uac#486`](https://github.com/tclahr/uac/pull/486) — Add `aider.yaml`, `windsurf.yaml`, and `zed.yaml` AI coding agent artifacts (Linux and macOS).
 
 ## Security Reporting
 
