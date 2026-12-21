@@ -24,6 +24,7 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@latest
 - [`Yamato-Security/hayabusa#1996`](https://github.com/Yamato-Security/hayabusa/pull/1996) — Avoid cloning parsed EVTX and JSON records before detection (Rust).
 - [`Velocidex/SQLiteHunter#61`](https://github.com/Velocidex/SQLiteHunter/pull/61) — Cursor IDE Agent Sessions SQLite rule and synthetic fixture.
 - [`EricZimmerman/KapeFiles#1145`](https://github.com/EricZimmerman/KapeFiles/pull/1145) — `Aider.tkape` collection target and `AICodingAgents.tkape` integration.
+- [`EricZimmerman/KapeFiles#1148`](https://github.com/EricZimmerman/KapeFiles/pull/1148) — `Windsurf.tkape` collection target and `AICodingAgents.tkape` integration (`v1.2`).
 
 ## Open Upstream Security PRs
 
@@ -31,7 +32,7 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@latest
 - [`cilium/tetragon#6317`](https://github.com/cilium/tetragon/pull/6317) — Ignore zero-address undefined weak module symbols on Canonical Livepatch hosts (`#6296`).
 - [`projectdiscovery/httpx#2934`](https://github.com/projectdiscovery/httpx/pull/2934) — Route `-unsafe` requests through configured proxy and return `ErrPinnedThroughProxy` for pinned hosts (`#2929`).
 - [`Velocidex/SQLiteHunter#62`](https://github.com/Velocidex/SQLiteHunter/pull/62) — Add Chromium Browser Autofill Addresses rule for modern `Web Data` schema (`addresses` + `address_type_tokens`) and golden fixture (`#52`).
-- [`EricZimmerman/KapeFiles#1148`](https://github.com/EricZimmerman/KapeFiles/pull/1148) — Add `Windsurf.tkape` collection target and integrate into `AICodingAgents.tkape` (`v1.2`).
+- [`EricZimmerman/KapeFiles#1149`](https://github.com/EricZimmerman/KapeFiles/pull/1149) — Add `Zed.tkape` collection target and integrate into `AICodingAgents.tkape` (`v1.3`).
 
 ## Security Reporting
 
