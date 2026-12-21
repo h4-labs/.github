@@ -26,6 +26,7 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@latest
 - [`EricZimmerman/KapeFiles#1145`](https://github.com/EricZimmerman/KapeFiles/pull/1145) — `Aider.tkape` collection target and `AICodingAgents.tkape` integration.
 - [`EricZimmerman/KapeFiles#1148`](https://github.com/EricZimmerman/KapeFiles/pull/1148) — `Windsurf.tkape` collection target and `AICodingAgents.tkape` integration (`v1.2`).
 - [`EricZimmerman/KapeFiles#1149`](https://github.com/EricZimmerman/KapeFiles/pull/1149) — `Zed.tkape` collection target and `AICodingAgents.tkape` integration (`v1.3`).
+- [`EricZimmerman/KapeFiles#1150`](https://github.com/EricZimmerman/KapeFiles/pull/1150) — `Amp.tkape` and `Kiro.tkape` collection targets and `AICodingAgents.tkape` integration (`v1.4`).
 
 ## Open Upstream Security PRs
 
@@ -34,7 +35,6 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@latest
 - [`projectdiscovery/httpx#2934`](https://github.com/projectdiscovery/httpx/pull/2934) — Route `-unsafe` requests through configured proxy and return `ErrPinnedThroughProxy` for pinned hosts (`#2929`).
 - [`Velocidex/SQLiteHunter#62`](https://github.com/Velocidex/SQLiteHunter/pull/62) — Add Chromium Browser Autofill Addresses rule for modern `Web Data` schema (`addresses` + `address_type_tokens`) and golden fixture (`#52`).
 - [`Velocidex/SQLiteHunter#63`](https://github.com/Velocidex/SQLiteHunter/pull/63) — Add Chromium Browser Login Data metadata rule (omits encrypted password blobs) and synthetic fixture (`#5`).
-- [`EricZimmerman/KapeFiles#1150`](https://github.com/EricZimmerman/KapeFiles/pull/1150) — Add `Amp.tkape` and `Kiro.tkape` collection targets and integrate into `AICodingAgents.tkape` (`v1.4`).
 - [`tclahr/uac#486`](https://github.com/tclahr/uac/pull/486) — Add `aider.yaml`, `windsurf.yaml`, and `zed.yaml` AI coding agent artifacts (Linux and macOS).
 
 ## Security Reporting
