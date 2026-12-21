@@ -8,7 +8,7 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 |---|---|---|
 | [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.3.1` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action) and runtime middleware (Go + TypeScript) for schema pinning, canonical path containment, SSRF/redirect blocking, shell guards, and redacted OCSF 1.3 logs. |
 | [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.0` | Offline single-binary Go scanner and inline runtime security proxy for MCP servers. Audits local IDE/CLI configs and `SKILL.md` files, blocks rug-pulls, flag/SQL injection, and toxic tool flows, and emits hash-chained OCSF 1.3 + Sigma v2 telemetry. |
-| [`agentir`](https://github.com/h4-labs/agentir) | `v0.4.0` | Offline pure-Go (`CGO_ENABLED=0`) DFIR collector and SQLite3/WAL/freelist/rollback-journal carver for 10 AI coding agent ecosystems, with deterministic secret redaction, OCSF correlation, and zero-CDN HTML dossiers. |
+| [`agentir`](https://github.com/h4-labs/agentir) | `v0.4.1` | Offline pure-Go (`CGO_ENABLED=0`) DFIR collector and SQLite3/WAL/freelist/rollback-journal carver for 10 AI coding agent ecosystems, with deterministic secret redaction, OCSF correlation, and zero-CDN HTML dossiers. |
 | [`sigma-detection-lab`](https://github.com/h4-labs/sigma-detection-lab) | archived | Windows Sigma v2 detection rules compiled to Microsoft Sentinel KQL and tested against EVTX-ATTACK-SAMPLES captures. |
 
 ### Quick Install
@@ -25,6 +25,7 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@latest
 - [`Velocidex/SQLiteHunter#61`](https://github.com/Velocidex/SQLiteHunter/pull/61) — Cursor IDE Agent Sessions SQLite rule and synthetic fixture.
 - [`EricZimmerman/KapeFiles#1145`](https://github.com/EricZimmerman/KapeFiles/pull/1145) — `Aider.tkape` collection target and `AICodingAgents.tkape` integration.
 - [`EricZimmerman/KapeFiles#1148`](https://github.com/EricZimmerman/KapeFiles/pull/1148) — `Windsurf.tkape` collection target and `AICodingAgents.tkape` integration (`v1.2`).
+- [`EricZimmerman/KapeFiles#1149`](https://github.com/EricZimmerman/KapeFiles/pull/1149) — `Zed.tkape` collection target and `AICodingAgents.tkape` integration (`v1.3`).
 
 ## Open Upstream Security PRs
 
@@ -33,7 +34,7 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@latest
 - [`projectdiscovery/httpx#2934`](https://github.com/projectdiscovery/httpx/pull/2934) — Route `-unsafe` requests through configured proxy and return `ErrPinnedThroughProxy` for pinned hosts (`#2929`).
 - [`Velocidex/SQLiteHunter#62`](https://github.com/Velocidex/SQLiteHunter/pull/62) — Add Chromium Browser Autofill Addresses rule for modern `Web Data` schema (`addresses` + `address_type_tokens`) and golden fixture (`#52`).
 - [`Velocidex/SQLiteHunter#63`](https://github.com/Velocidex/SQLiteHunter/pull/63) — Add Chromium Browser Login Data metadata rule (omits encrypted password blobs) and synthetic fixture (`#5`).
-- [`EricZimmerman/KapeFiles#1149`](https://github.com/EricZimmerman/KapeFiles/pull/1149) — Add `Zed.tkape` collection target and integrate into `AICodingAgents.tkape` (`v1.3`).
+- [`EricZimmerman/KapeFiles#1150`](https://github.com/EricZimmerman/KapeFiles/pull/1150) — Add `Amp.tkape` and `Kiro.tkape` collection targets and integrate into `AICodingAgents.tkape` (`v1.4`).
 - [`tclahr/uac#486`](https://github.com/tclahr/uac/pull/486) — Add `aider.yaml`, `windsurf.yaml`, and `zed.yaml` AI coding agent artifacts (Linux and macOS).
 
 ## Security Reporting
