@@ -57,6 +57,7 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.4.0
 - [`fox-it/dissect.target#2028`](https://github.com/fox-it/dissect.target/pull/2028) — Add Claude Code CLI forensic artifacts plugin (`history.jsonl`, redacted `mcpServers`, and permission rules).
 - [`Velocidex/velociraptor#5284`](https://github.com/Velocidex/velociraptor/pull/5284) — Add cross-platform `Generic.Applications.AICodingAgents` artifact (`MCPServers` with redacted secret values + `Artifacts` inventory and golden test).
 - [`Velocidex/SQLiteHunter#64`](https://github.com/Velocidex/SQLiteHunter/pull/64) — Add Chromium Browser Visit Source rule (`visits` + `urls` + `visit_source`) and synthetic fixture (`#21`).
+- [`EricZimmerman/KapeFiles#1152`](https://github.com/EricZimmerman/KapeFiles/pull/1152) — Add `AmazonQ.tkape` and `Trae.tkape` targets and integrate into `AICodingAgents.tkape` (`v1.6`).
 
 ## Security Reporting
 
