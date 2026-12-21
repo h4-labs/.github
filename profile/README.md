@@ -35,6 +35,8 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.3.1
 - [`EricZimmerman/KapeFiles#1149`](https://github.com/EricZimmerman/KapeFiles/pull/1149) — `Zed.tkape` collection target and `AICodingAgents.tkape` integration (`v1.3`).
 - [`EricZimmerman/KapeFiles#1150`](https://github.com/EricZimmerman/KapeFiles/pull/1150) — `Amp.tkape` and `Kiro.tkape` collection targets and `AICodingAgents.tkape` integration (`v1.4`).
 - [`ForensicArtifacts/artifacts#697`](https://github.com/ForensicArtifacts/artifacts/pull/697) — AI coding agent artifact definitions across Windows, macOS, and Linux (`ai_coding_agents.yaml`).
+- [`ForensicArtifacts/artifacts#698`](https://github.com/ForensicArtifacts/artifacts/pull/698) — Add `ContinueData`, `GooseData`, `OpenClawData`, and `OpenCodeData` artifact definitions.
+- [`EricZimmerman/KapeFiles#1151`](https://github.com/EricZimmerman/KapeFiles/pull/1151) — `Goose.tkape`, `Continue.tkape`, and `OpenClaw.tkape` targets and `AICodingAgents.tkape` integration (`v1.5`).
 
 ## Open Upstream Security PRs
 
@@ -47,8 +49,7 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.3.1
 - [`EricZimmerman/SQLECmd#125`](https://github.com/EricZimmerman/SQLECmd/pull/125) — Add Cursor IDE Agent Sessions SQLMap (`state.vscdb`, `cursorDiskKV`).
 - [`RyanDFIR/hindsight#516`](https://github.com/RyanDFIR/hindsight/pull/516) — Apply temp copy and `--no_copy` to Firefox non-SQLite files (`#438`).
 - [`MISP/misp-objects#633`](https://github.com/MISP/misp-objects/pull/633) — Add `mcp-server` object template (`objects/mcp-server/definition.json`).
-- [`EricZimmerman/KapeFiles#1151`](https://github.com/EricZimmerman/KapeFiles/pull/1151) — Add `Goose.tkape`, `Continue.tkape`, and `OpenClaw.tkape` targets and integrate into `AICodingAgents.tkape` (`v1.5`).
-- [`ForensicArtifacts/artifacts#698`](https://github.com/ForensicArtifacts/artifacts/pull/698) — Add `ContinueData`, `GooseData`, `OpenClawData`, and `OpenCodeData` artifact definitions.
+- [`ForensicArtifacts/artifacts#699`](https://github.com/ForensicArtifacts/artifacts/pull/699) — Add `ClineData`, `GeminiCLIData`, `GitHubCopilotData`, and `RooCodeData` definitions (16 total harnesses).
 
 ## Security Reporting
 
