@@ -54,6 +54,8 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.3.1
 - [`RyanDFIR/hindsight#516`](https://github.com/RyanDFIR/hindsight/pull/516) — Apply temp copy and `--no_copy` to Firefox non-SQLite files (`#438`).
 - [`MISP/misp-objects#633`](https://github.com/MISP/misp-objects/pull/633) — Add `mcp-server` object template (`objects/mcp-server/definition.json`).
 - [`ForensicArtifacts/artifacts#699`](https://github.com/ForensicArtifacts/artifacts/pull/699) — Add `ClineData`, `GeminiCLIData`, `GitHubCopilotData`, and `RooCodeData` definitions (16 total harnesses).
+- [`fox-it/dissect.target#2028`](https://github.com/fox-it/dissect.target/pull/2028) — Add Claude Code CLI forensic artifacts plugin (`history.jsonl`, redacted `mcpServers`, and permission rules).
+- [`Velocidex/velociraptor#5284`](https://github.com/Velocidex/velociraptor/pull/5284) — Add cross-platform `Generic.Applications.AICodingAgents` artifact (`MCPServers` with redacted secret values + `Artifacts` inventory and golden test).
 
 ## Security Reporting
 
