@@ -32,6 +32,7 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@latest
 - [`cilium/tetragon#6317`](https://github.com/cilium/tetragon/pull/6317) — Ignore zero-address undefined weak module symbols on Canonical Livepatch hosts (`#6296`).
 - [`projectdiscovery/httpx#2934`](https://github.com/projectdiscovery/httpx/pull/2934) — Route `-unsafe` requests through configured proxy and return `ErrPinnedThroughProxy` for pinned hosts (`#2929`).
 - [`Velocidex/SQLiteHunter#62`](https://github.com/Velocidex/SQLiteHunter/pull/62) — Add Chromium Browser Autofill Addresses rule for modern `Web Data` schema (`addresses` + `address_type_tokens`) and golden fixture (`#52`).
+- [`Velocidex/SQLiteHunter#63`](https://github.com/Velocidex/SQLiteHunter/pull/63) — Add Chromium Browser Login Data metadata rule (omits encrypted password blobs) and synthetic fixture (`#5`).
 - [`EricZimmerman/KapeFiles#1149`](https://github.com/EricZimmerman/KapeFiles/pull/1149) — Add `Zed.tkape` collection target and integrate into `AICodingAgents.tkape` (`v1.3`).
 
 ## Security Reporting
