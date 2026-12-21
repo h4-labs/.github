@@ -14,7 +14,14 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 ### Quick Install
 
 ```bash
-go install github.com/h4-labs/mcpguard/cmd/mcpguard@latest
+# Homebrew (macOS / Linux)
+brew tap h4-labs/tap
+brew install agenttap agentir mcpguard
+
+# Go
+go install github.com/h4-labs/agenttap/cmd/agenttap@v0.7.0
+go install github.com/h4-labs/agentir/cmd/agentir@v0.4.1
+go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.3.1
 ```
 
 ## Merged Upstream Contributions
@@ -27,6 +34,7 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@latest
 - [`EricZimmerman/KapeFiles#1148`](https://github.com/EricZimmerman/KapeFiles/pull/1148) — `Windsurf.tkape` collection target and `AICodingAgents.tkape` integration (`v1.2`).
 - [`EricZimmerman/KapeFiles#1149`](https://github.com/EricZimmerman/KapeFiles/pull/1149) — `Zed.tkape` collection target and `AICodingAgents.tkape` integration (`v1.3`).
 - [`EricZimmerman/KapeFiles#1150`](https://github.com/EricZimmerman/KapeFiles/pull/1150) — `Amp.tkape` and `Kiro.tkape` collection targets and `AICodingAgents.tkape` integration (`v1.4`).
+- [`ForensicArtifacts/artifacts#697`](https://github.com/ForensicArtifacts/artifacts/pull/697) — AI coding agent artifact definitions across Windows, macOS, and Linux (`ai_coding_agents.yaml`).
 
 ## Open Upstream Security PRs
 
@@ -36,6 +44,11 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@latest
 - [`Velocidex/SQLiteHunter#62`](https://github.com/Velocidex/SQLiteHunter/pull/62) — Add Chromium Browser Autofill Addresses rule for modern `Web Data` schema (`addresses` + `address_type_tokens`) and golden fixture (`#52`).
 - [`Velocidex/SQLiteHunter#63`](https://github.com/Velocidex/SQLiteHunter/pull/63) — Add Chromium Browser Login Data metadata rule (omits encrypted password blobs) and synthetic fixture (`#5`).
 - [`tclahr/uac#486`](https://github.com/tclahr/uac/pull/486) — Add `aider.yaml`, `windsurf.yaml`, and `zed.yaml` AI coding agent artifacts (Linux and macOS).
+- [`EricZimmerman/SQLECmd#125`](https://github.com/EricZimmerman/SQLECmd/pull/125) — Add Cursor IDE Agent Sessions SQLMap (`state.vscdb`, `cursorDiskKV`).
+- [`RyanDFIR/hindsight#516`](https://github.com/RyanDFIR/hindsight/pull/516) — Apply temp copy and `--no_copy` to Firefox non-SQLite files (`#438`).
+- [`MISP/misp-objects#633`](https://github.com/MISP/misp-objects/pull/633) — Add `mcp-server` object template (`objects/mcp-server/definition.json`).
+- [`EricZimmerman/KapeFiles#1151`](https://github.com/EricZimmerman/KapeFiles/pull/1151) — Add `Goose.tkape`, `Continue.tkape`, and `OpenClaw.tkape` targets and integrate into `AICodingAgents.tkape` (`v1.5`).
+- [`ForensicArtifacts/artifacts#698`](https://github.com/ForensicArtifacts/artifacts/pull/698) — Add `ContinueData`, `GooseData`, `OpenClawData`, and `OpenCodeData` artifact definitions.
 
 ## Security Reporting
 
