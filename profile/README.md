@@ -6,9 +6,9 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 
 | Repository | Version | Scope |
 |---|---|---|
-| [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.3.1` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action) and runtime middleware (Go + TypeScript) for schema pinning, canonical path containment, SSRF/redirect blocking, shell guards, and redacted OCSF 1.3 logs. |
-| [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.0` | Offline single-binary Go scanner and inline runtime security proxy for MCP servers. Audits local IDE/CLI configs and `SKILL.md` files, blocks rug-pulls, flag/SQL injection, and toxic tool flows, and emits hash-chained OCSF 1.3 + Sigma v2 telemetry. |
-| [`agentir`](https://github.com/h4-labs/agentir) | `v0.5.1` | Offline pure-Go (`CGO_ENABLED=0`) DFIR collector and SQLite3/WAL/freelist/rollback-journal carver for 16 AI coding agent ecosystems, with deterministic secret redaction, OCSF correlation, and zero-CDN HTML dossiers. |
+| [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.4.0` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action; Claude/Cursor/OpenCode configs, URL/arg credential checks) and runtime middleware (Go + TypeScript). |
+| [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.1` | Offline single-binary Go scanner and inline runtime security proxy for MCP servers. Audits local IDE/CLI configs (incl. OpenCode & Claude project scopes) and `SKILL.md` files, redacts URL/arg secrets, blocks rug-pulls/injection/toxic flows, and emits hash-chained OCSF 1.3 + Sigma v2 telemetry. |
+| [`agentir`](https://github.com/h4-labs/agentir) | `v0.5.2` | Offline pure-Go (`CGO_ENABLED=0`) DFIR collector and SQLite3/WAL/freelist/rollback-journal carver for 16 AI coding agent ecosystems, with deterministic secret redaction, 8-scenario survival benchmark, OCSF correlation, and zero-CDN HTML dossiers. |
 | [`sigma-detection-lab`](https://github.com/h4-labs/sigma-detection-lab) | archived | Windows Sigma v2 detection rules compiled to Microsoft Sentinel KQL and tested against EVTX-ATTACK-SAMPLES captures. |
 
 ### Quick Install
@@ -23,9 +23,9 @@ scoop bucket add h4-labs https://github.com/h4-labs/scoop-bucket
 scoop install h4-labs/agenttap h4-labs/agentir h4-labs/mcpguard
 
 # Go
-go install github.com/h4-labs/agenttap/cmd/agenttap@v0.7.0
-go install github.com/h4-labs/agentir/cmd/agentir@v0.5.1
-go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.3.1
+go install github.com/h4-labs/agenttap/cmd/agenttap@v0.7.1
+go install github.com/h4-labs/agentir/cmd/agentir@v0.5.2
+go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.4.0
 ```
 
 ## Merged Upstream Contributions
@@ -56,6 +56,7 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.3.1
 - [`ForensicArtifacts/artifacts#699`](https://github.com/ForensicArtifacts/artifacts/pull/699) — Add `ClineData`, `GeminiCLIData`, `GitHubCopilotData`, and `RooCodeData` definitions (16 total harnesses).
 - [`fox-it/dissect.target#2028`](https://github.com/fox-it/dissect.target/pull/2028) — Add Claude Code CLI forensic artifacts plugin (`history.jsonl`, redacted `mcpServers`, and permission rules).
 - [`Velocidex/velociraptor#5284`](https://github.com/Velocidex/velociraptor/pull/5284) — Add cross-platform `Generic.Applications.AICodingAgents` artifact (`MCPServers` with redacted secret values + `Artifacts` inventory and golden test).
+- [`Velocidex/SQLiteHunter#64`](https://github.com/Velocidex/SQLiteHunter/pull/64) — Add Chromium Browser Visit Source rule (`visits` + `urls` + `visit_source`) and synthetic fixture (`#21`).
 
 ## Security Reporting
 
