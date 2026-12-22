@@ -52,7 +52,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`Velocidex/SQLiteHunter#63`](https://github.com/Velocidex/SQLiteHunter/pull/63) — Chromium Browser Login Data metadata rule (omits encrypted password blobs, `#5`).
 - [`Velocidex/SQLiteHunter#64`](https://github.com/Velocidex/SQLiteHunter/pull/64) — Chromium Browser Visit Source rule (`visits` + `urls` + `visit_source`) and synthetic fixture (`#21`, 4/4 merged).
 
-## Open Upstream Security PRs (63 Code/Rule/Schema)
+## Open Upstream Security PRs (66 Code/Rule/Schema)
 
 ### Supply Chain, Signing & Policy
 - [`rustsec/rustsec#1814`](https://github.com/rustsec/rustsec/pull/1814) — Emit matching SARIF rule ID for `WarningKind::Notice` warnings without an advisory (Rust).
@@ -77,6 +77,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 ### Auth, Crypto, TLS & Web/Network Security
 - [`dexidp/dex#5303`](https://github.com/dexidp/dex/pull/5303) — Check HTTP status codes and escape `userID` in Keystone connector lookups (Go).
 - [`authlib/joserfc#140`](https://github.com/authlib/joserfc/pull/140) — Enforce empty `values=[]` allowlist in `BaseClaimsRegistry.check_value` (Python).
+- [`authlib/authlib#1114`](https://github.com/authlib/authlib/pull/1114) — Reject truncated percent-escapes in `url_decode` and trailing newlines in PKCE regexes (Python).
 - [`golang-jwt/jwt#585`](https://github.com/golang-jwt/jwt/pull/585) — Restore constant-time comparison in `Validator.verifyAudience` (`#550`, Go).
 - [`lestrrat-go/jwx#2514`](https://github.com/lestrrat-go/jwx/pull/2514) — Reject empty `pub` field in AKP `Thumbprint` (Go).
 - [`smallstep/pkcs7#71`](https://github.com/smallstep/pkcs7/pull/71) — Bound definite-length BER children to parent content slice (Go).
@@ -96,6 +97,8 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`projectdiscovery/asnmap#862`](https://github.com/projectdiscovery/asnmap/pull/862) — Skip `null` entries in API JSON response arrays to prevent panic (Go).
 - [`projectdiscovery/rawhttp#604`](https://github.com/projectdiscovery/rawhttp/pull/604) — Guard nil pool map, return nil on dial error, and parse portless IPv6 host for SNI (Go).
 - [`projectdiscovery/dsl#416`](https://github.com/projectdiscovery/dsl/pull/416) — Use parsed IP byte length in `GetRandomIPWithCidr` to prevent panic on IPv4-mapped IPv6 CIDRs (Go).
+- [`projectdiscovery/utils#900`](https://github.com/projectdiscovery/utils/pull/900) — Include `::/128` and `64:ff9b:1::/48` in `ipv6InternalRanges` (Go).
+- [`projectdiscovery/naabu#1921`](https://github.com/projectdiscovery/naabu/pull/1921) — Guard `GatewayMac` cache with `RWMutex` and match canonical IPv6 in `parseARPHardwareAddr` (Go).
 - [`projectdiscovery/httpx#2934`](https://github.com/projectdiscovery/httpx/pull/2934) — Route `-unsafe` requests through configured proxy (`#2929`, Go).
 
 ### DFIR, Threat Intelligence & Detection
