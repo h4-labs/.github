@@ -52,7 +52,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`Velocidex/SQLiteHunter#63`](https://github.com/Velocidex/SQLiteHunter/pull/63) — Chromium Browser Login Data metadata rule (omits encrypted password blobs, `#5`).
 - [`Velocidex/SQLiteHunter#64`](https://github.com/Velocidex/SQLiteHunter/pull/64) — Chromium Browser Visit Source rule (`visits` + `urls` + `visit_source`) and synthetic fixture (`#21`, 4/4 merged).
 
-## Open Upstream Security PRs (66 Code/Rule/Schema)
+## Open Upstream Security PRs (70 Code/Rule/Schema)
 
 ### Supply Chain, Signing & Policy
 - [`rustsec/rustsec#1814`](https://github.com/rustsec/rustsec/pull/1814) — Emit matching SARIF rule ID for `WarningKind::Notice` warnings without an advisory (Rust).
@@ -60,6 +60,8 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`sigstore/sigstore-go#748`](https://github.com/sigstore/sigstore-go/pull/748) — Guard nil entry and inclusion proof fields in `pkg/tlog` (Go).
 - [`sigstore/fulcio#2591`](https://github.com/sigstore/fulcio/pull/2591) — Validate Kubernetes namespace and serviceaccount claims in SAN URI (Go).
 - [`sigstore/rekor#3138`](https://github.com/sigstore/rekor/pull/3138) — Fix `SignedNote.Verify` to accept any valid matching signature on multi-signed notes/checkpoints (Go).
+- [`sigstore/gitsign#937`](https://github.com/sigstore/gitsign/pull/937) — Preserve missing trailing newline in `SplitCommit` and `SplitTag` raw object parsing (Go).
+- [`open-policy-agent/conftest#1511`](https://github.com/open-policy-agent/conftest/pull/1511) — Escape CR/LF in GitHub Actions and Azure DevOps log commands (Go).
 - [`notaryproject/notation-go#620`](https://github.com/notaryproject/notation-go/pull/620) — Reject `.` and `..` in `internal/file.IsValidFileName` (Go).
 - [`in-toto/witness#840`](https://github.com/in-toto/witness/pull/840) — Guard `reflect.Value.IsNil` in `LoadPolicy` for value-receiver clients (Go).
 - [`in-toto/attestation#645`](https://github.com/in-toto/attestation/pull/645) — Fix `TypeError` in Python SCAI `AttributeReport.copy_from_pb` (`#615`, Python).
@@ -99,6 +101,8 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`projectdiscovery/dsl#416`](https://github.com/projectdiscovery/dsl/pull/416) — Use parsed IP byte length in `GetRandomIPWithCidr` to prevent panic on IPv4-mapped IPv6 CIDRs (Go).
 - [`projectdiscovery/utils#900`](https://github.com/projectdiscovery/utils/pull/900) — Include `::/128` and `64:ff9b:1::/48` in `ipv6InternalRanges` (Go).
 - [`projectdiscovery/naabu#1921`](https://github.com/projectdiscovery/naabu/pull/1921) — Guard `GatewayMac` cache with `RWMutex` and match canonical IPv6 in `parseARPHardwareAddr` (Go).
+- [`projectdiscovery/fastdialer#685`](https://github.com/projectdiscovery/fastdialer/pull/685) — Enforce `max` parameter with `>=` in `loadHostsFile` (Go).
+- [`projectdiscovery/retryabledns#353`](https://github.com/projectdiscovery/retryabledns/pull/353) — Include `::/128` and `64:ff9b:1::/48` in `ipv6InternalRanges` (Go).
 - [`projectdiscovery/httpx#2934`](https://github.com/projectdiscovery/httpx/pull/2934) — Route `-unsafe` requests through configured proxy (`#2929`, Go).
 
 ### DFIR, Threat Intelligence & Detection
