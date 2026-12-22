@@ -76,6 +76,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.1.0
 - [`ossf/scorecard#5581`](https://github.com/ossf/scorecard/pull/5581) — Detect `toJSON()` of untrusted `github.event.*` parent objects in `Dangerous-Workflow`.
 - [`SigmaHQ/sigma#6826`](https://github.com/SigmaHQ/sigma/pull/6826) — Add Windows and Linux `NODE_OPTIONS` module preloading detection rules.
 - [`falcosecurity/rules#414`](https://github.com/falcosecurity/rules/pull/414) — Expand `Contact cloud metadata service from container` to cover ECS, Alibaba Cloud, and IPv6 IMDS endpoints.
+- [`sigstore/rekor#3138`](https://github.com/sigstore/rekor/pull/3138) — Fix `SignedNote.Verify` to accept any valid matching signature on multi-signed notes/checkpoints.
 
 ## Security Reporting
 
