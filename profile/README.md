@@ -52,7 +52,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`Velocidex/SQLiteHunter#63`](https://github.com/Velocidex/SQLiteHunter/pull/63) — Chromium Browser Login Data metadata rule (omits encrypted password blobs, `#5`).
 - [`Velocidex/SQLiteHunter#64`](https://github.com/Velocidex/SQLiteHunter/pull/64) — Chromium Browser Visit Source rule (`visits` + `urls` + `visit_source`) and synthetic fixture (`#21`, 4/4 merged).
 
-## Open Upstream Security PRs (55 Code/Rule/Schema)
+## Open Upstream Security PRs (63 Code/Rule/Schema)
 
 ### Supply Chain, Signing & Policy
 - [`rustsec/rustsec#1814`](https://github.com/rustsec/rustsec/pull/1814) — Emit matching SARIF rule ID for `WarningKind::Notice` warnings without an advisory (Rust).
@@ -82,7 +82,9 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`smallstep/pkcs7#71`](https://github.com/smallstep/pkcs7/pull/71) — Bound definite-length BER children to parent content slice (Go).
 - [`zmap/zcrypto#563`](https://github.com/zmap/zcrypto/pull/563) — Return errors instead of panicking on empty revocation URL slices in `verifier` (Go).
 - [`go-ldap/ldap#670`](https://github.com/go-ldap/ldap/pull/670) — Fix `foldRune` to return the canonical rune across `SimpleFold` cycles (Go).
-- [`caddyserver/certmagic#458`](https://github.com/caddyserver/certmagic/pull/458) — Strip `..` after `safeKeyRE` in `KeyBuilder.Safe` so removed chars cannot coalesce (Go).
+- [`caddyserver/certmagic#458`](https://github.com/caddyserver/certmagic/pull/458) — Strip `..` after `safeKeyRE` in `KeyBuilder.Safe` so removed chars cannot coalesce (Go; approved, 6/6 CI green).
+- [`cloudflare/gokey#92`](https://github.com/cloudflare/gokey/pull/92) — Reject short seeds in `unwrapSeed` instead of panicking on `seed[:12]` (Go).
+- [`certbot/josepy#295`](https://github.com/certbot/josepy/pull/295) — Raise `DeserializationError` on malformed `JWS.from_json` inputs (Python).
 - [`cloudflare/cfssl#1481`](https://github.com/cloudflare/cfssl/pull/1481) — Fix nil `*net.IPNet` entries, short-slice panics, and non-canonical IPv6 keys in `whitelist` `UnmarshalJSON` (Go).
 - [`corazawaf/coraza#1935`](https://github.com/corazawaf/coraza/pull/1935) — Fix two `t:normalisePathWin` traversal bypasses (dot-space trimming and re-normalization after ADS stripping, Go).
 - [`microcosm-cc/bluemonday#236`](https://github.com/microcosm-cc/bluemonday/pull/236) — Anchor `scope` and `nowrap` regexps in `AllowTables` (Go).
@@ -90,6 +92,10 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`projectdiscovery/tlsx#1144`](https://github.com/projectdiscovery/tlsx/pull/1144) — Preserve JARM probe slot alignment and use `|||` placeholder on failed probes (Go).
 - [`projectdiscovery/mapcidr#969`](https://github.com/projectdiscovery/mapcidr/pull/969) — Normalize IPv4-mapped IPv6 CIDRs in `RemoveCIDRs` and `removeCIDR` (Go).
 - [`projectdiscovery/urlfinder#227`](https://github.com/projectdiscovery/urlfinder/pull/227) — Block zoned IPv6 spoofing and custom regex fallthrough in `Manager.validateDNS` (Go).
+- [`projectdiscovery/vulnx#557`](https://github.com/projectdiscovery/vulnx/pull/557) — Promote duplicate `under_investigation` VEX statements to `affected` (Go).
+- [`projectdiscovery/asnmap#862`](https://github.com/projectdiscovery/asnmap/pull/862) — Skip `null` entries in API JSON response arrays to prevent panic (Go).
+- [`projectdiscovery/rawhttp#604`](https://github.com/projectdiscovery/rawhttp/pull/604) — Guard nil pool map, return nil on dial error, and parse portless IPv6 host for SNI (Go).
+- [`projectdiscovery/dsl#416`](https://github.com/projectdiscovery/dsl/pull/416) — Use parsed IP byte length in `GetRandomIPWithCidr` to prevent panic on IPv4-mapped IPv6 CIDRs (Go).
 - [`projectdiscovery/httpx#2934`](https://github.com/projectdiscovery/httpx/pull/2934) — Route `-unsafe` requests through configured proxy (`#2929`, Go).
 
 ### DFIR, Threat Intelligence & Detection
@@ -113,6 +119,8 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`fox-it/dissect.target#2033`](https://github.com/fox-it/dissect.target/pull/2033) — Format registry key message in `UnsupportedPluginError` in `MSOffice` and `LSAPlugin` (`#2030`, Python).
 - [`fox-it/dissect.regf#48`](https://github.com/fox-it/dissect.regf/pull/48) — Fix inverted `RegistryHive.dirty` header checksum check (`#46`, Python).
 - [`williballenthin/python-registry#119`](https://github.com/williballenthin/python-registry/pull/119) — Decode with explicit `utf-16le` instead of BOM-sniffing `utf16` in `decode_utf16le` (Python).
+- [`Velocidex/evtx#48`](https://github.com/Velocidex/evtx/pull/48) — Enforce size bounds and end boundary in `ConsumeBytes` and array consumers (Go).
+- [`Velocidex/go-ntfs#116`](https://github.com/Velocidex/go-ntfs/pull/116) — Validate `decompressed_size` before allocating output buffer in `XpressHuffmanDecompress` (Go).
 - [`fox-it/dissect.regf#49`](https://github.com/fox-it/dissect.regf/pull/49) — Fix subkey lookup casing (`IndexLeaf`), `hashname()` per-character uppercasing (`'ß'`), and stale-hint fallback (`#42`, Python).
 
 ## Security Reporting
