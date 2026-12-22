@@ -9,6 +9,7 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 | [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.4.1` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action; legacy IPv4 SSRF blocking, Claude/Cursor/OpenCode/Kiro/Trae/AmazonQ discovery) and runtime middleware (Go + TypeScript). |
 | [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.3` | Offline single-binary Go scanner and inline runtime security proxy for MCP servers. Auto-discovers Claude/Cursor/VS Code/Codex/Windsurf/OpenCode/Kiro/Trae/AmazonQ configs and `SKILL.md` files, hardens JSON-RPC framing, blocks rug-pulls/injection/toxic flows, and emits hash-chained OCSF 1.3 + Sigma v2 telemetry. |
 | [`agentir`](https://github.com/h4-labs/agentir) | `v0.6.1` | Offline pure-Go (`CGO_ENABLED=0`) DFIR collector and bounded SQLite3/WAL/freelist/rollback-journal carver for 18 AI coding agent ecosystems (incl. Amazon Q Developer & Trae), with deterministic secret redaction, 8-scenario survival benchmark, OCSF correlation, and zero-CDN HTML dossiers. |
+| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.1.0` | Pure-Go (`CGO_ENABLED=0`), zero-dependency Electron fuse wire & `app.asar` security auditor (`FUSE-001..007`, `ASAR-001..008`, `CVE-2026-70597` check, fleet census, SARIF 2.1.0). |
 | [`sigma-detection-lab`](https://github.com/h4-labs/sigma-detection-lab) | archived | Windows Sigma v2 detection rules compiled to Microsoft Sentinel KQL and tested against EVTX-ATTACK-SAMPLES captures. |
 
 ### Quick Install
@@ -16,16 +17,17 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 ```bash
 # Homebrew (macOS / Linux)
 brew tap h4-labs/tap
-brew install agenttap agentir mcpguard
+brew install agenttap agentir mcpguard asar-census
 
 # Scoop (Windows)
 scoop bucket add h4-labs https://github.com/h4-labs/scoop-bucket
-scoop install h4-labs/agenttap h4-labs/agentir h4-labs/mcpguard
+scoop install h4-labs/agenttap h4-labs/agentir h4-labs/mcpguard h4-labs/asar-census
 
 # Go
 go install github.com/h4-labs/agenttap/cmd/agenttap@v0.7.3
 go install github.com/h4-labs/agentir/cmd/agentir@v0.6.1
 go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.4.1
+go install github.com/h4-labs/asar-census/cmd/asar-census@v0.1.0
 ```
 
 ## Merged Upstream Contributions
@@ -62,6 +64,9 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.4.1
 - [`EricZimmerman/KapeFiles#1152`](https://github.com/EricZimmerman/KapeFiles/pull/1152) — Add `AmazonQ.tkape` and `Trae.tkape` targets and integrate into `AICodingAgents.tkape` (`v1.6`).
 - [`fox-it/dissect.target#2033`](https://github.com/fox-it/dissect.target/pull/2033) — Format registry key message in `UnsupportedPluginError` in `MSOffice` and `LSAPlugin` (`#2030`).
 - [`anchore/stereoscope#807`](https://github.com/anchore/stereoscope/pull/807) — Memoize and prune backward-link fan-out on indexed globs (`#774`; `6.01s / 4.47 GB` → `3.09ms / 3.42 MB`).
+- [`chainguard-dev/malcontent#1881`](https://github.com/chainguard-dev/malcontent/pull/1881) — Add Azure, Oracle Cloud, Alibaba Cloud, and DigitalOcean `discover/cloud` metadata YARA rules (`#1813`).
+- [`pypa/pip-audit#1181`](https://github.com/pypa/pip-audit/pull/1181) — Preserve empty `Applied Fix` cell in Markdown output when fixes are partial.
+- [`SigmaHQ/sigma#6824`](https://github.com/SigmaHQ/sigma/pull/6824) — Add Windows and Linux `ELECTRON_RUN_AS_NODE` abuse detection rules.
 
 ## Security Reporting
 
