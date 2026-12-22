@@ -72,6 +72,7 @@ go install github.com/h4-labs/asar-census/cmd/asar-census@v0.2.0
 - [`aquasecurity/trivy-checks#710`](https://github.com/aquasecurity/trivy-checks/pull/710) — Preserve `ARG` values containing `=` in `DS-0031` (`split_args`, 75/75 OPA tests).
 - [`aquasecurity/trivy-checks#711`](https://github.com/aquasecurity/trivy-checks/pull/711) — Check all colon-separated segments instead of indexing with line number in `KSV-01010` (59/59 OPA tests).
 - [`SigmaHQ/sigma#6825`](https://github.com/SigmaHQ/sigma/pull/6825) — Add Windows and Linux Git config command execution persistence rules.
+- [`ossf/scorecard#5581`](https://github.com/ossf/scorecard/pull/5581) — Detect `toJSON()` of untrusted `github.event.*` parent objects in `Dangerous-Workflow`.
 
 ## Security Reporting
 
