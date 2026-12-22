@@ -32,15 +32,19 @@ go install github.com/h4-labs/asar-census/cmd/asar-census@v0.2.0
 go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 ```
 
-## Merged Upstream Contributions (17)
+## Merged Upstream Contributions (34)
 
 - [`Velocidex/velociraptor#5232`](https://github.com/Velocidex/velociraptor/pull/5232) — MCP error propagation, `uint64` precision, and form elicitation validation (Go).
 - [`Velocidex/velociraptor#5284`](https://github.com/Velocidex/velociraptor/pull/5284) — Add cross-platform `Generic.Applications.AICodingAgents` artifact (`MCPServers` with redacted secret values + `Artifacts` inventory and golden test).
+- [`Velocidex/evtx#48`](https://github.com/Velocidex/evtx/pull/48) — Enforce size bounds and end boundary in `ConsumeBytes` and array consumers (Go).
+- [`Velocidex/go-ntfs#116`](https://github.com/Velocidex/go-ntfs/pull/116) — Validate `decompressed_size` before allocating output buffer in `XpressHuffmanDecompress` (Go).
 - [`Yamato-Security/hayabusa#1996`](https://github.com/Yamato-Security/hayabusa/pull/1996) — Avoid cloning parsed EVTX and JSON records before detection (Rust).
 - [`Yamato-Security/hayabusa#1997`](https://github.com/Yamato-Security/hayabusa/pull/1997) — Gate detection rules on compiled Channel/EventID AST constraints (Rust).
 - [`open-policy-agent/opa#9822`](https://github.com/open-policy-agent/opa/pull/9822) — Include algorithm constraint in `io_jwt` inter-query cache key (`#9819`, Go).
+- [`cedar-policy/cedar-go#224`](https://github.com/cedar-policy/cedar-go/pull/224) — Prevent silent `int64` overflow in `NewDecimal` and `NewDecimalFromFloat` (Go).
 - [`ForensicArtifacts/artifacts#697`](https://github.com/ForensicArtifacts/artifacts/pull/697) — AI coding agent artifact definitions across Windows, macOS, and Linux (`ai_coding_agents.yaml`).
 - [`ForensicArtifacts/artifacts#698`](https://github.com/ForensicArtifacts/artifacts/pull/698) — Add `ContinueData`, `GooseData`, `OpenClawData`, and `OpenCodeData` artifact definitions.
+- [`ForensicArtifacts/artifacts#699`](https://github.com/ForensicArtifacts/artifacts/pull/699) — Add `ClineData`, `GeminiCLIData`, `GitHubCopilotData`, and `RooCodeData` definitions (3/3 merged).
 - [`EricZimmerman/KapeFiles#1145`](https://github.com/EricZimmerman/KapeFiles/pull/1145) — `Aider.tkape` collection target and `AICodingAgents.tkape` integration.
 - [`EricZimmerman/KapeFiles#1148`](https://github.com/EricZimmerman/KapeFiles/pull/1148) — `Windsurf.tkape` collection target and `AICodingAgents.tkape` integration (`v1.2`).
 - [`EricZimmerman/KapeFiles#1149`](https://github.com/EricZimmerman/KapeFiles/pull/1149) — `Zed.tkape` collection target and `AICodingAgents.tkape` integration (`v1.3`).
@@ -51,8 +55,21 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`Velocidex/SQLiteHunter#62`](https://github.com/Velocidex/SQLiteHunter/pull/62) — Chromium Browser Autofill Addresses rule for modern `Web Data` schema (`#52`).
 - [`Velocidex/SQLiteHunter#63`](https://github.com/Velocidex/SQLiteHunter/pull/63) — Chromium Browser Login Data metadata rule (omits encrypted password blobs, `#5`).
 - [`Velocidex/SQLiteHunter#64`](https://github.com/Velocidex/SQLiteHunter/pull/64) — Chromium Browser Visit Source rule (`visits` + `urls` + `visit_source`) and synthetic fixture (`#21`, 4/4 merged).
+- [`projectdiscovery/tlsx#1144`](https://github.com/projectdiscovery/tlsx/pull/1144) — Preserve JARM probe slot alignment and use `|||` placeholder on failed probes (Go).
+- [`projectdiscovery/mapcidr#969`](https://github.com/projectdiscovery/mapcidr/pull/969) — Normalize IPv4-mapped IPv6 CIDRs in `RemoveCIDRs` and `removeCIDR` (Go).
+- [`projectdiscovery/urlfinder#227`](https://github.com/projectdiscovery/urlfinder/pull/227) — Block zoned IPv6 spoofing and custom regex fallthrough in `Manager.validateDNS` (Go).
+- [`projectdiscovery/vulnx#557`](https://github.com/projectdiscovery/vulnx/pull/557) — Promote duplicate `under_investigation` VEX statements to `affected` (Go).
+- [`projectdiscovery/asnmap#862`](https://github.com/projectdiscovery/asnmap/pull/862) — Skip `null` entries in API JSON response arrays to prevent panic (Go).
+- [`projectdiscovery/rawhttp#604`](https://github.com/projectdiscovery/rawhttp/pull/604) — Guard nil pool map, return nil on dial error, and parse portless IPv6 host for SNI (Go).
+- [`projectdiscovery/dsl#416`](https://github.com/projectdiscovery/dsl/pull/416) — Use parsed IP byte length in `GetRandomIPWithCidr` to prevent panic on IPv4-mapped IPv6 CIDRs (Go).
+- [`projectdiscovery/utils#900`](https://github.com/projectdiscovery/utils/pull/900) — Include `::/128` and `64:ff9b:1::/48` in `ipv6InternalRanges` (Go).
+- [`projectdiscovery/naabu#1921`](https://github.com/projectdiscovery/naabu/pull/1921) — Guard `GatewayMac` cache with `RWMutex` and match canonical IPv6 in `parseARPHardwareAddr` (Go).
+- [`projectdiscovery/fastdialer#685`](https://github.com/projectdiscovery/fastdialer/pull/685) — Enforce `max` parameter with `>=` in `loadHostsFile` (Go).
+- [`projectdiscovery/retryabledns#353`](https://github.com/projectdiscovery/retryabledns/pull/353) — Include `::/128` and `64:ff9b:1::/48` in `ipv6InternalRanges` (Go).
+- [`projectdiscovery/httpx#2934`](https://github.com/projectdiscovery/httpx/pull/2934) — Route `-unsafe` requests through configured proxy (`#2929`, Go).
+- [`scadastrangelove/awesome-ai-security-tools#441`](https://github.com/scadastrangelove/awesome-ai-security-tools/pull/441) — Add `agenttap` and `agentir` to `WATCHLIST.md`.
 
-## Open Upstream Security PRs (70 Code/Rule/Schema)
+## Open Upstream Security PRs (53 Code/Rule/Schema)
 
 ### Supply Chain, Signing & Policy
 - [`rustsec/rustsec#1814`](https://github.com/rustsec/rustsec/pull/1814) — Emit matching SARIF rule ID for `WarningKind::Notice` warnings without an advisory (Rust).
@@ -70,17 +87,15 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`secure-systems-lab/go-securesystemslib#183`](https://github.com/secure-systems-lab/go-securesystemslib/pull/183) — Fix slice-aliasing bug skipping/duplicating providers in `dsse.VerifyAndDecode` (Go).
 - [`ossf/scorecard#5581`](https://github.com/ossf/scorecard/pull/5581) — Detect `toJSON()` of untrusted `github.event.*` parent objects in `Dangerous-Workflow` (Go).
 - [`apache/casbin#1784`](https://github.com/apache/casbin/pull/1784) — Prevent cache key collisions in `GenerateGFunction` via length-prefixed encoding (Go).
-- [`cedar-policy/cedar-go#224`](https://github.com/cedar-policy/cedar-go/pull/224) — Prevent silent `int64` overflow in `NewDecimal` and `NewDecimalFromFloat` (Go).
 - [`open-policy-agent/opa-envoy-plugin#930`](https://github.com/open-policy-agent/opa-envoy-plugin/pull/930) — Add gRPC unary/stream panic recovery interceptors (`#925`, Go).
 - [`aquasecurity/trivy-checks#710`](https://github.com/aquasecurity/trivy-checks/pull/710) — Preserve `ARG` values containing `=` in `DS-0031` (`split_args`, Rego).
-- [`aquasecurity/trivy-checks#711`](https://github.com/aquasecurity/trivy-checks/pull/711) — Check all colon-separated segments instead of indexing with line number in `KSV-01010` (Rego).
+- [`aquasecurity/trivy-checks#711`](https://github.com/aquasecurity/trivy-checks/pull/711) — Match email and IBAN against full value and drop broad passport regex in `KSV-01010` (Rego).
 - [`anchore/stereoscope#807`](https://github.com/anchore/stereoscope/pull/807) — Memoize and prune backward-link fan-out on indexed globs (`#774`, Go).
 
 ### Auth, Crypto, TLS & Web/Network Security
 - [`dexidp/dex#5303`](https://github.com/dexidp/dex/pull/5303) — Check HTTP status codes and escape `userID` in Keystone connector lookups (Go).
 - [`authlib/joserfc#140`](https://github.com/authlib/joserfc/pull/140) — Enforce empty `values=[]` allowlist in `BaseClaimsRegistry.check_value` (Python).
 - [`authlib/authlib#1114`](https://github.com/authlib/authlib/pull/1114) — Reject truncated percent-escapes in `url_decode` and trailing newlines in PKCE regexes (Python).
-- [`golang-jwt/jwt#585`](https://github.com/golang-jwt/jwt/pull/585) — Restore constant-time comparison in `Validator.verifyAudience` (`#550`, Go).
 - [`lestrrat-go/jwx#2514`](https://github.com/lestrrat-go/jwx/pull/2514) — Reject empty `pub` field in AKP `Thumbprint` (Go).
 - [`smallstep/pkcs7#71`](https://github.com/smallstep/pkcs7/pull/71) — Bound definite-length BER children to parent content slice (Go).
 - [`zmap/zcrypto#563`](https://github.com/zmap/zcrypto/pull/563) — Return errors instead of panicking on empty revocation URL slices in `verifier` (Go).
@@ -92,18 +107,6 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`corazawaf/coraza#1935`](https://github.com/corazawaf/coraza/pull/1935) — Fix two `t:normalisePathWin` traversal bypasses (dot-space trimming and re-normalization after ADS stripping, Go).
 - [`microcosm-cc/bluemonday#236`](https://github.com/microcosm-cc/bluemonday/pull/236) — Anchor `scope` and `nowrap` regexps in `AllowTables` (Go).
 - [`doyensec/safeurl#16`](https://github.com/doyensec/safeurl/pull/16) — Set `Content-Type` header in `WrappedClient.Post` (Go).
-- [`projectdiscovery/tlsx#1144`](https://github.com/projectdiscovery/tlsx/pull/1144) — Preserve JARM probe slot alignment and use `|||` placeholder on failed probes (Go).
-- [`projectdiscovery/mapcidr#969`](https://github.com/projectdiscovery/mapcidr/pull/969) — Normalize IPv4-mapped IPv6 CIDRs in `RemoveCIDRs` and `removeCIDR` (Go).
-- [`projectdiscovery/urlfinder#227`](https://github.com/projectdiscovery/urlfinder/pull/227) — Block zoned IPv6 spoofing and custom regex fallthrough in `Manager.validateDNS` (Go).
-- [`projectdiscovery/vulnx#557`](https://github.com/projectdiscovery/vulnx/pull/557) — Promote duplicate `under_investigation` VEX statements to `affected` (Go).
-- [`projectdiscovery/asnmap#862`](https://github.com/projectdiscovery/asnmap/pull/862) — Skip `null` entries in API JSON response arrays to prevent panic (Go).
-- [`projectdiscovery/rawhttp#604`](https://github.com/projectdiscovery/rawhttp/pull/604) — Guard nil pool map, return nil on dial error, and parse portless IPv6 host for SNI (Go).
-- [`projectdiscovery/dsl#416`](https://github.com/projectdiscovery/dsl/pull/416) — Use parsed IP byte length in `GetRandomIPWithCidr` to prevent panic on IPv4-mapped IPv6 CIDRs (Go).
-- [`projectdiscovery/utils#900`](https://github.com/projectdiscovery/utils/pull/900) — Include `::/128` and `64:ff9b:1::/48` in `ipv6InternalRanges` (Go).
-- [`projectdiscovery/naabu#1921`](https://github.com/projectdiscovery/naabu/pull/1921) — Guard `GatewayMac` cache with `RWMutex` and match canonical IPv6 in `parseARPHardwareAddr` (Go).
-- [`projectdiscovery/fastdialer#685`](https://github.com/projectdiscovery/fastdialer/pull/685) — Enforce `max` parameter with `>=` in `loadHostsFile` (Go).
-- [`projectdiscovery/retryabledns#353`](https://github.com/projectdiscovery/retryabledns/pull/353) — Include `::/128` and `64:ff9b:1::/48` in `ipv6InternalRanges` (Go).
-- [`projectdiscovery/httpx#2934`](https://github.com/projectdiscovery/httpx/pull/2934) — Route `-unsafe` requests through configured proxy (`#2929`, Go).
 
 ### DFIR, Threat Intelligence & Detection
 - [`oasis-open/cti-python-stix2#651`](https://github.com/oasis-open/cti-python-stix2/pull/651) — Anchor full MD6 digest alternation in `check_hash` (Python).
@@ -121,13 +124,10 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`tclahr/uac#486`](https://github.com/tclahr/uac/pull/486) — Add `aider.yaml`, `windsurf.yaml`, and `zed.yaml` AI coding agent artifacts (Linux and macOS).
 - [`EricZimmerman/SQLECmd#125`](https://github.com/EricZimmerman/SQLECmd/pull/125) — Add Cursor IDE Agent Sessions SQLMap (`state.vscdb`, `cursorDiskKV`).
 - [`RyanDFIR/hindsight#516`](https://github.com/RyanDFIR/hindsight/pull/516) — Apply temp copy and `--no_copy` to Firefox non-SQLite files (`#438`, Python).
-- [`ForensicArtifacts/artifacts#699`](https://github.com/ForensicArtifacts/artifacts/pull/699) — Add `ClineData`, `GeminiCLIData`, `GitHubCopilotData`, and `RooCodeData` definitions (16 total harnesses).
 - [`fox-it/dissect.target#2028`](https://github.com/fox-it/dissect.target/pull/2028) — Add Claude Code CLI forensic artifacts plugin (`history.jsonl`, redacted `mcpServers`, and permission rules).
 - [`fox-it/dissect.target#2033`](https://github.com/fox-it/dissect.target/pull/2033) — Format registry key message in `UnsupportedPluginError` in `MSOffice` and `LSAPlugin` (`#2030`, Python).
 - [`fox-it/dissect.regf#48`](https://github.com/fox-it/dissect.regf/pull/48) — Fix inverted `RegistryHive.dirty` header checksum check (`#46`, Python).
 - [`williballenthin/python-registry#119`](https://github.com/williballenthin/python-registry/pull/119) — Decode with explicit `utf-16le` instead of BOM-sniffing `utf16` in `decode_utf16le` (Python).
-- [`Velocidex/evtx#48`](https://github.com/Velocidex/evtx/pull/48) — Enforce size bounds and end boundary in `ConsumeBytes` and array consumers (Go).
-- [`Velocidex/go-ntfs#116`](https://github.com/Velocidex/go-ntfs/pull/116) — Validate `decompressed_size` before allocating output buffer in `XpressHuffmanDecompress` (Go).
 - [`fox-it/dissect.regf#49`](https://github.com/fox-it/dissect.regf/pull/49) — Fix subkey lookup casing (`IndexLeaf`), `hashname()` per-character uppercasing (`'ß'`), and stale-hint fallback (`#42`, Python).
 
 ## Security Reporting
