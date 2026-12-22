@@ -73,6 +73,8 @@ go install github.com/h4-labs/asar-census/cmd/asar-census@v0.2.0
 - [`aquasecurity/trivy-checks#711`](https://github.com/aquasecurity/trivy-checks/pull/711) — Check all colon-separated segments instead of indexing with line number in `KSV-01010` (59/59 OPA tests).
 - [`SigmaHQ/sigma#6825`](https://github.com/SigmaHQ/sigma/pull/6825) — Add Windows and Linux Git config command execution persistence rules.
 - [`ossf/scorecard#5581`](https://github.com/ossf/scorecard/pull/5581) — Detect `toJSON()` of untrusted `github.event.*` parent objects in `Dangerous-Workflow`.
+- [`SigmaHQ/sigma#6826`](https://github.com/SigmaHQ/sigma/pull/6826) — Add Windows and Linux `NODE_OPTIONS` module preloading detection rules.
+- [`falcosecurity/rules#414`](https://github.com/falcosecurity/rules/pull/414) — Expand `Contact cloud metadata service from container` to cover ECS, Alibaba Cloud, and IPv6 IMDS endpoints.
 
 ## Security Reporting
 
