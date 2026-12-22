@@ -70,6 +70,8 @@ go install github.com/h4-labs/asar-census/cmd/asar-census@v0.2.0
 - [`WithSecureOpenSource/chainsaw#253`](https://github.com/WithSecureOpenSource/chainsaw/pull/253) — Interpret `--from`/`--to` in local timezone when `--local` is set in `search` and `hunt`.
 - [`decalage2/oletools#903`](https://github.com/decalage2/oletools/pull/903) — Eliminate quadratic ReDoS in `msodde` CSV/XML DDE matching (`#875`).
 - [`aquasecurity/trivy-checks#710`](https://github.com/aquasecurity/trivy-checks/pull/710) — Preserve `ARG` values containing `=` in `DS-0031` (`split_args`, 75/75 OPA tests).
+- [`aquasecurity/trivy-checks#711`](https://github.com/aquasecurity/trivy-checks/pull/711) — Check all colon-separated segments instead of indexing with line number in `KSV-01010` (59/59 OPA tests).
+- [`SigmaHQ/sigma#6825`](https://github.com/SigmaHQ/sigma/pull/6825) — Add Windows and Linux Git config command execution persistence rules.
 
 ## Security Reporting
 
