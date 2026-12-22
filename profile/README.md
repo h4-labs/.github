@@ -79,6 +79,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.2.0
 - [`sigstore/rekor#3138`](https://github.com/sigstore/rekor/pull/3138) — Fix `SignedNote.Verify` to accept any valid matching signature on multi-signed notes/checkpoints.
 - [`cloudflare/cfssl#1481`](https://github.com/cloudflare/cfssl/pull/1481) — Fix nil `*net.IPNet` entries, short-slice panics, and non-canonical IPv6 keys in `whitelist` `UnmarshalJSON`.
 - [`corazawaf/coraza#1935`](https://github.com/corazawaf/coraza/pull/1935) — Fix two `t:normalisePathWin` traversal bypasses (dot-space trimming and re-normalization after ADS stripping).
+- [`golang-jwt/jwt#585`](https://github.com/golang-jwt/jwt/pull/585) — Restore constant-time comparison in `Validator.verifyAudience` (`#550`).
 
 ## Security Reporting
 
