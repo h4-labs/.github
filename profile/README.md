@@ -52,7 +52,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`Velocidex/SQLiteHunter#63`](https://github.com/Velocidex/SQLiteHunter/pull/63) — Chromium Browser Login Data metadata rule (omits encrypted password blobs, `#5`).
 - [`Velocidex/SQLiteHunter#64`](https://github.com/Velocidex/SQLiteHunter/pull/64) — Chromium Browser Visit Source rule (`visits` + `urls` + `visit_source`) and synthetic fixture (`#21`, 4/4 merged).
 
-## Open Upstream Security PRs (51 Code/Rule/Schema)
+## Open Upstream Security PRs (55 Code/Rule/Schema)
 
 ### Supply Chain, Signing & Policy
 - [`rustsec/rustsec#1814`](https://github.com/rustsec/rustsec/pull/1814) — Emit matching SARIF rule ID for `WarningKind::Notice` warnings without an advisory (Rust).
@@ -60,6 +60,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`sigstore/sigstore-go#748`](https://github.com/sigstore/sigstore-go/pull/748) — Guard nil entry and inclusion proof fields in `pkg/tlog` (Go).
 - [`sigstore/fulcio#2591`](https://github.com/sigstore/fulcio/pull/2591) — Validate Kubernetes namespace and serviceaccount claims in SAN URI (Go).
 - [`sigstore/rekor#3138`](https://github.com/sigstore/rekor/pull/3138) — Fix `SignedNote.Verify` to accept any valid matching signature on multi-signed notes/checkpoints (Go).
+- [`notaryproject/notation-go#620`](https://github.com/notaryproject/notation-go/pull/620) — Reject `.` and `..` in `internal/file.IsValidFileName` (Go).
 - [`in-toto/witness#840`](https://github.com/in-toto/witness/pull/840) — Guard `reflect.Value.IsNil` in `LoadPolicy` for value-receiver clients (Go).
 - [`in-toto/attestation#645`](https://github.com/in-toto/attestation/pull/645) — Fix `TypeError` in Python SCAI `AttributeReport.copy_from_pb` (`#615`, Python).
 - [`spdx/tools-golang#335`](https://github.com/spdx/tools-golang/pull/335) — Lowercase SHA-1 values in `GetVerificationCode` per SPDX 2.3 §3.9.4 (Go).
@@ -81,12 +82,14 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`smallstep/pkcs7#71`](https://github.com/smallstep/pkcs7/pull/71) — Bound definite-length BER children to parent content slice (Go).
 - [`zmap/zcrypto#563`](https://github.com/zmap/zcrypto/pull/563) — Return errors instead of panicking on empty revocation URL slices in `verifier` (Go).
 - [`go-ldap/ldap#670`](https://github.com/go-ldap/ldap/pull/670) — Fix `foldRune` to return the canonical rune across `SimpleFold` cycles (Go).
+- [`caddyserver/certmagic#458`](https://github.com/caddyserver/certmagic/pull/458) — Strip `..` after `safeKeyRE` in `KeyBuilder.Safe` so removed chars cannot coalesce (Go).
 - [`cloudflare/cfssl#1481`](https://github.com/cloudflare/cfssl/pull/1481) — Fix nil `*net.IPNet` entries, short-slice panics, and non-canonical IPv6 keys in `whitelist` `UnmarshalJSON` (Go).
 - [`corazawaf/coraza#1935`](https://github.com/corazawaf/coraza/pull/1935) — Fix two `t:normalisePathWin` traversal bypasses (dot-space trimming and re-normalization after ADS stripping, Go).
 - [`microcosm-cc/bluemonday#236`](https://github.com/microcosm-cc/bluemonday/pull/236) — Anchor `scope` and `nowrap` regexps in `AllowTables` (Go).
 - [`doyensec/safeurl#16`](https://github.com/doyensec/safeurl/pull/16) — Set `Content-Type` header in `WrappedClient.Post` (Go).
 - [`projectdiscovery/tlsx#1144`](https://github.com/projectdiscovery/tlsx/pull/1144) — Preserve JARM probe slot alignment and use `|||` placeholder on failed probes (Go).
 - [`projectdiscovery/mapcidr#969`](https://github.com/projectdiscovery/mapcidr/pull/969) — Normalize IPv4-mapped IPv6 CIDRs in `RemoveCIDRs` and `removeCIDR` (Go).
+- [`projectdiscovery/urlfinder#227`](https://github.com/projectdiscovery/urlfinder/pull/227) — Block zoned IPv6 spoofing and custom regex fallthrough in `Manager.validateDNS` (Go).
 - [`projectdiscovery/httpx#2934`](https://github.com/projectdiscovery/httpx/pull/2934) — Route `-unsafe` requests through configured proxy (`#2929`, Go).
 
 ### DFIR, Threat Intelligence & Detection
@@ -109,6 +112,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.0
 - [`fox-it/dissect.target#2028`](https://github.com/fox-it/dissect.target/pull/2028) — Add Claude Code CLI forensic artifacts plugin (`history.jsonl`, redacted `mcpServers`, and permission rules).
 - [`fox-it/dissect.target#2033`](https://github.com/fox-it/dissect.target/pull/2033) — Format registry key message in `UnsupportedPluginError` in `MSOffice` and `LSAPlugin` (`#2030`, Python).
 - [`fox-it/dissect.regf#48`](https://github.com/fox-it/dissect.regf/pull/48) — Fix inverted `RegistryHive.dirty` header checksum check (`#46`, Python).
+- [`williballenthin/python-registry#119`](https://github.com/williballenthin/python-registry/pull/119) — Decode with explicit `utf-16le` instead of BOM-sniffing `utf16` in `decode_utf16le` (Python).
 - [`fox-it/dissect.regf#49`](https://github.com/fox-it/dissect.regf/pull/49) — Fix subkey lookup casing (`IndexLeaf`), `hashname()` per-character uppercasing (`'ß'`), and stale-hint fallback (`#42`, Python).
 
 ## Security Reporting
