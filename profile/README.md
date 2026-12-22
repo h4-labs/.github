@@ -9,7 +9,7 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 | [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.4.1` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action; legacy IPv4 SSRF blocking, Claude/Cursor/OpenCode/Kiro/Trae/AmazonQ discovery) and runtime middleware (Go + TypeScript). |
 | [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.3` | Offline single-binary Go scanner and inline runtime security proxy for MCP servers. Auto-discovers Claude/Cursor/VS Code/Codex/Windsurf/OpenCode/Kiro/Trae/AmazonQ configs and `SKILL.md` files, hardens JSON-RPC framing, blocks rug-pulls/injection/toxic flows, and emits hash-chained OCSF 1.3 + Sigma v2 telemetry. |
 | [`agentir`](https://github.com/h4-labs/agentir) | `v0.6.1` | Offline pure-Go (`CGO_ENABLED=0`) DFIR collector and bounded SQLite3/WAL/freelist/rollback-journal carver for 18 AI coding agent ecosystems (incl. Amazon Q Developer & Trae), with deterministic secret redaction, 8-scenario survival benchmark, OCSF correlation, and zero-CDN HTML dossiers. |
-| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.1.0` | Pure-Go (`CGO_ENABLED=0`), zero-dependency Electron fuse wire & `app.asar` security auditor (`FUSE-001..007`, `ASAR-001..008`, `CVE-2026-70597` check, fleet census, SARIF 2.1.0). |
+| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.2.0` | Pure-Go (`CGO_ENABLED=0`), zero-dependency Electron fuse wire & `app.asar` security auditor (`FUSE-001..007`, `ASAR-001..010`, `CVE-2026-70597` check, macOS `Info.plist` integrity check, fleet census, SARIF 2.1.0). |
 | [`sigma-detection-lab`](https://github.com/h4-labs/sigma-detection-lab) | archived | Windows Sigma v2 detection rules compiled to Microsoft Sentinel KQL and tested against EVTX-ATTACK-SAMPLES captures. |
 
 ### Quick Install
@@ -27,7 +27,7 @@ scoop install h4-labs/agenttap h4-labs/agentir h4-labs/mcpguard h4-labs/asar-cen
 go install github.com/h4-labs/agenttap/cmd/agenttap@v0.7.3
 go install github.com/h4-labs/agentir/cmd/agentir@v0.6.1
 go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.4.1
-go install github.com/h4-labs/asar-census/cmd/asar-census@v0.1.0
+go install github.com/h4-labs/asar-census/cmd/asar-census@v0.2.0
 ```
 
 ## Merged Upstream Contributions
@@ -48,6 +48,7 @@ go install github.com/h4-labs/asar-census/cmd/asar-census@v0.1.0
 - [`Velocidex/SQLiteHunter#63`](https://github.com/Velocidex/SQLiteHunter/pull/63) — Add Chromium Browser Login Data metadata rule (omits encrypted password blobs, `#5`).
 - [`Velocidex/velociraptor#5284`](https://github.com/Velocidex/velociraptor/pull/5284) — Add cross-platform `Generic.Applications.AICodingAgents` artifact (`MCPServers` with redacted secret values + `Artifacts` inventory and golden test).
 - [`Velocidex/SQLiteHunter#64`](https://github.com/Velocidex/SQLiteHunter/pull/64) — Add Chromium Browser Visit Source rule (`visits` + `urls` + `visit_source`) and synthetic fixture (`#21`).
+- [`EricZimmerman/KapeFiles#1152`](https://github.com/EricZimmerman/KapeFiles/pull/1152) — Add `AmazonQ.tkape` and `Trae.tkape` targets and integrate into `AICodingAgents.tkape` (`v1.6`, 6/6 merged in `KapeFiles`).
 
 ## Open Upstream Security PRs
 
@@ -61,12 +62,14 @@ go install github.com/h4-labs/asar-census/cmd/asar-census@v0.1.0
 - [`fox-it/dissect.target#2028`](https://github.com/fox-it/dissect.target/pull/2028) — Add Claude Code CLI forensic artifacts plugin (`history.jsonl`, redacted `mcpServers`, and permission rules).
 - [`fox-it/dissect.regf#48`](https://github.com/fox-it/dissect.regf/pull/48) — Fix inverted `RegistryHive.dirty` header checksum check (`#46`).
 - [`fox-it/dissect.regf#49`](https://github.com/fox-it/dissect.regf/pull/49) — Fix subkey lookup casing (`IndexLeaf`), `hashname()` per-character uppercasing (`'ß'`), and stale-hint fallback (`#42`).
-- [`EricZimmerman/KapeFiles#1152`](https://github.com/EricZimmerman/KapeFiles/pull/1152) — Add `AmazonQ.tkape` and `Trae.tkape` targets and integrate into `AICodingAgents.tkape` (`v1.6`).
 - [`fox-it/dissect.target#2033`](https://github.com/fox-it/dissect.target/pull/2033) — Format registry key message in `UnsupportedPluginError` in `MSOffice` and `LSAPlugin` (`#2030`).
 - [`anchore/stereoscope#807`](https://github.com/anchore/stereoscope/pull/807) — Memoize and prune backward-link fan-out on indexed globs (`#774`; `6.01s / 4.47 GB` → `3.09ms / 3.42 MB`).
 - [`chainguard-dev/malcontent#1881`](https://github.com/chainguard-dev/malcontent/pull/1881) — Add Azure, Oracle Cloud, Alibaba Cloud, and DigitalOcean `discover/cloud` metadata YARA rules (`#1813`).
 - [`pypa/pip-audit#1181`](https://github.com/pypa/pip-audit/pull/1181) — Preserve empty `Applied Fix` cell in Markdown output when fixes are partial.
 - [`SigmaHQ/sigma#6824`](https://github.com/SigmaHQ/sigma/pull/6824) — Add Windows and Linux `ELECTRON_RUN_AS_NODE` abuse detection rules.
+- [`WithSecureOpenSource/chainsaw#253`](https://github.com/WithSecureOpenSource/chainsaw/pull/253) — Interpret `--from`/`--to` in local timezone when `--local` is set in `search` and `hunt`.
+- [`decalage2/oletools#903`](https://github.com/decalage2/oletools/pull/903) — Eliminate quadratic ReDoS in `msodde` CSV/XML DDE matching (`#875`).
+- [`aquasecurity/trivy-checks#710`](https://github.com/aquasecurity/trivy-checks/pull/710) — Preserve `ARG` values containing `=` in `DS-0031` (`split_args`, 75/75 OPA tests).
 
 ## Security Reporting
 
