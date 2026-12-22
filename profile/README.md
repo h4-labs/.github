@@ -8,7 +8,7 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 |---|---|---|
 | [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.4.0` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action; Claude/Cursor/OpenCode configs, URL/arg credential checks) and runtime middleware (Go + TypeScript). |
 | [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.1` | Offline single-binary Go scanner and inline runtime security proxy for MCP servers. Audits local IDE/CLI configs (incl. OpenCode & Claude project scopes) and `SKILL.md` files, redacts URL/arg secrets, blocks rug-pulls/injection/toxic flows, and emits hash-chained OCSF 1.3 + Sigma v2 telemetry. |
-| [`agentir`](https://github.com/h4-labs/agentir) | `v0.5.2` | Offline pure-Go (`CGO_ENABLED=0`) DFIR collector and SQLite3/WAL/freelist/rollback-journal carver for 16 AI coding agent ecosystems, with deterministic secret redaction, 8-scenario survival benchmark, OCSF correlation, and zero-CDN HTML dossiers. |
+| [`agentir`](https://github.com/h4-labs/agentir) | `v0.6.0` | Offline pure-Go (`CGO_ENABLED=0`) DFIR collector and SQLite3/WAL/freelist/rollback-journal carver for 18 AI coding agent ecosystems (incl. Amazon Q Developer & Trae), with deterministic secret redaction, 8-scenario survival benchmark, OCSF correlation, and zero-CDN HTML dossiers. |
 | [`sigma-detection-lab`](https://github.com/h4-labs/sigma-detection-lab) | archived | Windows Sigma v2 detection rules compiled to Microsoft Sentinel KQL and tested against EVTX-ATTACK-SAMPLES captures. |
 
 ### Quick Install
@@ -24,7 +24,7 @@ scoop install h4-labs/agenttap h4-labs/agentir h4-labs/mcpguard
 
 # Go
 go install github.com/h4-labs/agenttap/cmd/agenttap@v0.7.1
-go install github.com/h4-labs/agentir/cmd/agentir@v0.5.2
+go install github.com/h4-labs/agentir/cmd/agentir@v0.6.0
 go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.4.0
 ```
 
@@ -44,6 +44,8 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.4.0
 - [`open-policy-agent/opa#9822`](https://github.com/open-policy-agent/opa/pull/9822) — Include algorithm constraint in `io_jwt` inter-query cache key (`#9819`, Go).
 - [`Velocidex/SQLiteHunter#62`](https://github.com/Velocidex/SQLiteHunter/pull/62) — Add Chromium Browser Autofill Addresses rule for modern `Web Data` schema (`#52`).
 - [`Velocidex/SQLiteHunter#63`](https://github.com/Velocidex/SQLiteHunter/pull/63) — Add Chromium Browser Login Data metadata rule (omits encrypted password blobs, `#5`).
+- [`Velocidex/velociraptor#5284`](https://github.com/Velocidex/velociraptor/pull/5284) — Add cross-platform `Generic.Applications.AICodingAgents` artifact (`MCPServers` with redacted secret values + `Artifacts` inventory and golden test).
+- [`Velocidex/SQLiteHunter#64`](https://github.com/Velocidex/SQLiteHunter/pull/64) — Add Chromium Browser Visit Source rule (`visits` + `urls` + `visit_source`) and synthetic fixture (`#21`).
 
 ## Open Upstream Security PRs
 
@@ -55,8 +57,8 @@ go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.4.0
 - [`MISP/misp-objects#633`](https://github.com/MISP/misp-objects/pull/633) — Add `mcp-server` object template (`objects/mcp-server/definition.json`).
 - [`ForensicArtifacts/artifacts#699`](https://github.com/ForensicArtifacts/artifacts/pull/699) — Add `ClineData`, `GeminiCLIData`, `GitHubCopilotData`, and `RooCodeData` definitions (16 total harnesses).
 - [`fox-it/dissect.target#2028`](https://github.com/fox-it/dissect.target/pull/2028) — Add Claude Code CLI forensic artifacts plugin (`history.jsonl`, redacted `mcpServers`, and permission rules).
-- [`Velocidex/velociraptor#5284`](https://github.com/Velocidex/velociraptor/pull/5284) — Add cross-platform `Generic.Applications.AICodingAgents` artifact (`MCPServers` with redacted secret values + `Artifacts` inventory and golden test).
-- [`Velocidex/SQLiteHunter#64`](https://github.com/Velocidex/SQLiteHunter/pull/64) — Add Chromium Browser Visit Source rule (`visits` + `urls` + `visit_source`) and synthetic fixture (`#21`).
+- [`fox-it/dissect.regf#48`](https://github.com/fox-it/dissect.regf/pull/48) — Fix inverted `RegistryHive.dirty` header checksum check (`#46`).
+- [`fox-it/dissect.regf#49`](https://github.com/fox-it/dissect.regf/pull/49) — Fix subkey lookup casing (`IndexLeaf`), `hashname()` per-character uppercasing (`'ß'`), and stale-hint fallback (`#42`).
 - [`EricZimmerman/KapeFiles#1152`](https://github.com/EricZimmerman/KapeFiles/pull/1152) — Add `AmazonQ.tkape` and `Trae.tkape` targets and integrate into `AICodingAgents.tkape` (`v1.6`).
 
 ## Security Reporting
