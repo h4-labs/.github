@@ -8,7 +8,7 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 |---|---|---|
 | [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.4.2` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action; legacy IPv4 + NAT64/reserved SSRF blocking, double-encoded path rejection, Claude/Cursor/OpenCode/Kiro/Trae/AmazonQ discovery) and runtime middleware (Go + TypeScript). |
 | [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.4` | Offline single-binary Go scanner and inline runtime security proxy for MCP servers. Discovers Claude/Cursor/VS Code/Codex/Windsurf/OpenCode/Kiro/Trae/AmazonQ configs and `SKILL.md` files, hardens JSON-RPC framing, blocks shorthand IPv4/NAT64 SSRF, rug-pulls/injection/toxic flows, and emits hash-chained OCSF 1.3 + Sigma v2 telemetry. |
-| [`casegraph`](https://github.com/h4-labs/casegraph) | `v0.7.0` | One-command (`casegraph auto`) alert-collapse, kill-chain timeline, and fleet workbench in pure Go (`CGO_ENABLED=0`, SQLite WAL, zero Docker/CDN). Content-sniffs 19 formats (CloudTrail, Nuclei, Google OSV, Velociraptor, SARIF 2.1.0, Zizmor, Betterleaks/Gitleaks, Trivy, CycloneDX, `agentir`, `asar-census`, `mcp-diff`, Hayabusa, Suricata, Zeek, TShark, YARA, OCSF 1.3), handles `.zip`/`.tar.gz` archives + `stdin`, expiring `.casegraph.yml` waivers, deterministic `--baseline` CI gating, `casegraph fleet` rollups, and `CORR-001..014` (`83` EVTX files in `578 ms`, `98%` collapsed; `13`-tool bundle `89%` collapsed). Exports BloodHound OpenGraph v8, ATT&CK Navigator v4.5, STIX 2.1, Sigma v2, OCSF 1.3, SARIF 2.1.0, and SVG HTML ([workbench demo](https://h4-labs.github.io/casegraph/workbench/)). |
+| [`casegraph`](https://github.com/h4-labs/casegraph) | `v0.8.0` | One-command (`casegraph auto`) alert-collapse, kill-chain timeline, and fleet workbench in pure Go (`CGO_ENABLED=0`, SQLite WAL, zero Docker/CDN). Content-sniffs 19 formats, auto-runs 13 offline skills (incl. `opengrep`, `zizmor`, `trivy`, `osv-scanner`, `syft`, `agenttap`, `hayabusa`), handles `.zip`/`.tar.gz` archives + `stdin`, expiring `.casegraph.yml` waivers, deterministic `--baseline` CI gating, `casegraph fleet` rollups, and `CORR-001..014` (`83` EVTX files in `578 ms`, `98%` collapsed; `13`-tool bundle `89%` collapsed). Exports BloodHound OpenGraph v8, ATT&CK Navigator v4.5, STIX 2.1, Sigma v2, OCSF 1.3, SARIF 2.1.0, and print-ready SVG HTML ([workbench demo](https://h4-labs.github.io/casegraph/workbench/)). |
 | [`agentir`](https://github.com/h4-labs/agentir) | `v0.8.0` | Offline pure-Go (`CGO_ENABLED=0`) `leakcheck` credential scanner (**237 rules**, incl. 218 MIT Gitleaks + entropy + `--repo` git-history correlation) & SQLite3/WAL/freelist/rollback-journal carver for 18 AI coding agent ecosystems. |
 | [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.2.4` | Pure-Go (`CGO_ENABLED=0`), zero-dependency Electron fuse wire & `app.asar` security auditor (Linux/Windows/macOS `Electron Framework`/reverse-DNS/renamed `.bin`), plus [27-app 2026 Electron Fuse Scorecard](https://github.com/h4-labs/asar-census/blob/main/docs/electron-scorecard-2026-12.md) (**27/27 decoded**; 4/27 fully hardened). |
 | [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.3.1` | Zero-dependency pure-Go (`CGO_ENABLED=0`) snapshot & rug-pull drift auditor for MCP Registry manifests, local client configs, and `tools/list` schemas (`MCP-DIFF-001..010`, canonical SHA-256 hashing, default-port scheme downgrade detection, rune-safe truncation, GitHub Action, SARIF 2.1.0), plus [25,000-server MCP Registry census](https://github.com/h4-labs/mcp-diff/blob/main/docs/registry-census-2026-12.md). |
@@ -26,7 +26,7 @@ scoop bucket add h4-labs https://github.com/h4-labs/scoop-bucket
 scoop install h4-labs/casegraph h4-labs/agenttap h4-labs/agentir h4-labs/mcpguard h4-labs/asar-census h4-labs/mcp-diff
 
 # Go
-go install github.com/h4-labs/casegraph/cmd/casegraph@v0.7.0
+go install github.com/h4-labs/casegraph/cmd/casegraph@v0.8.0
 go install github.com/h4-labs/agenttap/cmd/agenttap@v0.7.4
 go install github.com/h4-labs/agentir/cmd/agentir@v0.8.0
 go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.4.2
@@ -77,7 +77,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.1
 
 *(Also cherry-picked and merged upstream by maintainer in [`lestrrat-go/jwx#2514`](https://github.com/lestrrat-go/jwx/pull/2514) via `#2515`/`#2518`.)*
 
-## Open Upstream Security PRs (50 Code/Rule/Schema)
+## Open Upstream Security PRs (51 Code/Rule/Schema)
 
 ### Supply Chain, Signing & Policy
 - [`BaaRai/ARTEX#2029`](https://github.com/BaaRai/ARTEX/pull/2029) — Add offline `electron-fuses` hardening checker skill (Python stdlib, 14 unit tests; zero target execution or network calls).
@@ -115,6 +115,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.1
 - [`doyensec/safeurl#16`](https://github.com/doyensec/safeurl/pull/16) — Set `Content-Type` header in `WrappedClient.Post` (Go).
 
 ### DFIR, Threat Intelligence & Detection
+- [`ForensicArtifacts/artifacts#703`](https://github.com/ForensicArtifacts/artifacts/pull/703) — Add opt-in `--check-globstar-depth` validator flag to catch bare `**` paths (`#702`, Python).
 - [`oasis-open/cti-python-stix2#651`](https://github.com/oasis-open/cti-python-stix2/pull/651) — Anchor full MD6 digest alternation in `check_hash` (Python).
 - [`MISP/PyMISP#1534`](https://github.com/MISP/PyMISP/pull/1534) — Parse `;base64` only in the metadata header of `DataURLObject` (Python).
 - [`VirusTotal/vt-py#236`](https://github.com/VirusTotal/vt-py/pull/236) — Honor resume cursor offset, `limit=0`, and empty pages in `Iterator` (Python).
