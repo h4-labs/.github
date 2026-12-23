@@ -9,7 +9,7 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 | [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.4.2` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action; legacy IPv4 + NAT64/reserved SSRF blocking, double-encoded path rejection, Claude/Cursor/OpenCode/Kiro/Trae/AmazonQ discovery) and runtime middleware (Go + TypeScript). |
 | [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.4` | Offline single-binary Go scanner and inline runtime security proxy for MCP servers. Discovers Claude/Cursor/VS Code/Codex/Windsurf/OpenCode/Kiro/Trae/AmazonQ configs and `SKILL.md` files, hardens JSON-RPC framing, blocks shorthand IPv4/NAT64 SSRF, rug-pulls/injection/toxic flows, and emits hash-chained OCSF 1.3 + Sigma v2 telemetry. |
 | [`agentir`](https://github.com/h4-labs/agentir) | `v0.8.0` | Offline pure-Go (`CGO_ENABLED=0`) `leakcheck` credential scanner (**237 rules**, incl. 218 MIT Gitleaks + entropy + `--repo` git-history correlation) & SQLite3/WAL/freelist/rollback-journal carver for 18 AI coding agent ecosystems. |
-| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.2.3` | Pure-Go (`CGO_ENABLED=0`), zero-dependency Electron fuse wire & `app.asar` security auditor (Linux/Windows/macOS `Electron Framework` + reverse-DNS binaries), plus [20-app 2026 Electron Fuse Scorecard](https://github.com/h4-labs/asar-census/blob/main/docs/electron-scorecard-2026-12.md) (19/20 decoded; only 2/19 fully hardened). |
+| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.2.4` | Pure-Go (`CGO_ENABLED=0`), zero-dependency Electron fuse wire & `app.asar` security auditor (Linux/Windows/macOS `Electron Framework`/reverse-DNS/renamed `.bin`), plus [27-app 2026 Electron Fuse Scorecard](https://github.com/h4-labs/asar-census/blob/main/docs/electron-scorecard-2026-12.md) (**27/27 decoded**; 4/27 fully hardened). |
 | [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.3.1` | Zero-dependency pure-Go (`CGO_ENABLED=0`) snapshot & rug-pull drift auditor for MCP Registry manifests, local client configs, and `tools/list` schemas (`MCP-DIFF-001..010`, canonical SHA-256 hashing, default-port scheme downgrade detection, rune-safe truncation, GitHub Action, SARIF 2.1.0), plus [25,000-server MCP Registry census](https://github.com/h4-labs/mcp-diff/blob/main/docs/registry-census-2026-12.md). |
 | [`sigma-detection-lab`](https://github.com/h4-labs/sigma-detection-lab) | archived | Windows Sigma v2 detection rules compiled to Microsoft Sentinel KQL and tested against EVTX-ATTACK-SAMPLES captures. |
 
@@ -28,11 +28,11 @@ scoop install h4-labs/agenttap h4-labs/agentir h4-labs/mcpguard h4-labs/asar-cen
 go install github.com/h4-labs/agenttap/cmd/agenttap@v0.7.4
 go install github.com/h4-labs/agentir/cmd/agentir@v0.8.0
 go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.4.2
-go install github.com/h4-labs/asar-census/cmd/asar-census@v0.2.3
+go install github.com/h4-labs/asar-census/cmd/asar-census@v0.2.4
 go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.1
 ```
 
-## Merged Upstream Contributions (34)
+## Merged Upstream Contributions (35)
 
 - [`Velocidex/velociraptor#5232`](https://github.com/Velocidex/velociraptor/pull/5232) — MCP error propagation, `uint64` precision, and form elicitation validation (Go).
 - [`Velocidex/velociraptor#5284`](https://github.com/Velocidex/velociraptor/pull/5284) — Add cross-platform `Generic.Applications.AICodingAgents` artifact (`MCPServers` with redacted secret values + `Artifacts` inventory and golden test).
@@ -42,6 +42,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.1
 - [`Yamato-Security/hayabusa#1997`](https://github.com/Yamato-Security/hayabusa/pull/1997) — Gate detection rules on compiled Channel/EventID AST constraints (Rust).
 - [`open-policy-agent/opa#9822`](https://github.com/open-policy-agent/opa/pull/9822) — Include algorithm constraint in `io_jwt` inter-query cache key (`#9819`, Go).
 - [`cedar-policy/cedar-go#224`](https://github.com/cedar-policy/cedar-go/pull/224) — Prevent silent `int64` overflow in `NewDecimal` and `NewDecimalFromFloat` (Go).
+- [`dexidp/dex#5303`](https://github.com/dexidp/dex/pull/5303) — Check HTTP status codes and escape `userID` in Keystone connector lookups (Go).
 - [`ForensicArtifacts/artifacts#697`](https://github.com/ForensicArtifacts/artifacts/pull/697) — AI coding agent artifact definitions across Windows, macOS, and Linux (`ai_coding_agents.yaml`).
 - [`ForensicArtifacts/artifacts#698`](https://github.com/ForensicArtifacts/artifacts/pull/698) — Add `ContinueData`, `GooseData`, `OpenClawData`, and `OpenCodeData` artifact definitions.
 - [`ForensicArtifacts/artifacts#699`](https://github.com/ForensicArtifacts/artifacts/pull/699) — Add `ClineData`, `GeminiCLIData`, `GitHubCopilotData`, and `RooCodeData` definitions (3/3 merged).
@@ -71,7 +72,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.1
 
 *(Also cherry-picked and merged upstream by maintainer in [`lestrrat-go/jwx#2514`](https://github.com/lestrrat-go/jwx/pull/2514) via `#2515`/`#2518`.)*
 
-## Open Upstream Security PRs (52 Code/Rule/Schema)
+## Open Upstream Security PRs (51 Code/Rule/Schema)
 
 ### Supply Chain, Signing & Policy
 - [`rustsec/rustsec#1814`](https://github.com/rustsec/rustsec/pull/1814) — Emit matching SARIF rule ID for `WarningKind::Notice` warnings without an advisory (Rust).
@@ -95,7 +96,6 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.1
 - [`anchore/stereoscope#807`](https://github.com/anchore/stereoscope/pull/807) — Memoize and prune backward-link fan-out on indexed globs (`#774`, Go).
 
 ### Auth, Crypto, TLS & Web/Network Security
-- [`dexidp/dex#5303`](https://github.com/dexidp/dex/pull/5303) — Check HTTP status codes and escape `userID` in Keystone connector lookups (Go).
 - [`authlib/joserfc#140`](https://github.com/authlib/joserfc/pull/140) — Enforce empty `values=[]` allowlist in `BaseClaimsRegistry.check_value` (Python).
 - [`authlib/authlib#1114`](https://github.com/authlib/authlib/pull/1114) — Reject truncated percent-escapes in `url_decode` and trailing newlines in PKCE regexes (Python).
 - [`smallstep/pkcs7#71`](https://github.com/smallstep/pkcs7/pull/71) — Bound definite-length BER children to parent content slice (Go).
