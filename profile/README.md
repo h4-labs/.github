@@ -8,7 +8,7 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 |---|---|---|
 | [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.4.2` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action; legacy IPv4 + NAT64/reserved SSRF blocking, double-encoded path rejection, Claude/Cursor/OpenCode/Kiro/Trae/AmazonQ discovery) and runtime middleware (Go + TypeScript). |
 | [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.4` | Offline single-binary Go scanner and inline runtime security proxy for MCP servers. Discovers Claude/Cursor/VS Code/Codex/Windsurf/OpenCode/Kiro/Trae/AmazonQ configs and `SKILL.md` files, hardens JSON-RPC framing, blocks shorthand IPv4/NAT64 SSRF, rug-pulls/injection/toxic flows, and emits hash-chained OCSF 1.3 + Sigma v2 telemetry. |
-| [`agentir`](https://github.com/h4-labs/agentir) | `v0.6.2` | Offline pure-Go (`CGO_ENABLED=0`) DFIR collector and bounded SQLite3/WAL/freelist/rollback-journal carver for 18 AI coding agent ecosystems (incl. Amazon Q Developer & Trae), with deterministic secret redaction, 8-scenario survival benchmark, fuzz-tested carver, OCSF correlation, and zero-CDN HTML dossiers. |
+| [`agentir`](https://github.com/h4-labs/agentir) | `v0.7.0` | Offline pure-Go (`CGO_ENABLED=0`) `leakcheck` zero-leak API key scanner & SQLite3/WAL/freelist/rollback-journal carver for 18 AI coding agent ecosystems (live + deleted UTF-8/UTF-16LE rows, orphan `-wal`, `settings.local.json` rules, manual scrub plan, OCSF + Timesketch + offline HTML dossiers). |
 | [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.2.1` | Pure-Go (`CGO_ENABLED=0`), zero-dependency Electron fuse wire & `app.asar` security auditor (`FUSE-001..007`, `ASAR-001..010`, `CVE-2026-70597` check, strict ASAR header/offset bounds, JSON `main` validation, macOS `Info.plist` integrity check, fleet census, SARIF 2.1.0). |
 | [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.3.1` | Zero-dependency pure-Go (`CGO_ENABLED=0`) snapshot & rug-pull drift auditor for MCP Registry manifests, local client configs, and `tools/list` schemas (`MCP-DIFF-001..010`, canonical SHA-256 hashing, default-port scheme downgrade detection, rune-safe truncation, GitHub Action, SARIF 2.1.0), plus [25,000-server MCP Registry census](https://github.com/h4-labs/mcp-diff/blob/main/docs/registry-census-2026-12.md). |
 | [`sigma-detection-lab`](https://github.com/h4-labs/sigma-detection-lab) | archived | Windows Sigma v2 detection rules compiled to Microsoft Sentinel KQL and tested against EVTX-ATTACK-SAMPLES captures. |
@@ -26,7 +26,7 @@ scoop install h4-labs/agenttap h4-labs/agentir h4-labs/mcpguard h4-labs/asar-cen
 
 # Go
 go install github.com/h4-labs/agenttap/cmd/agenttap@v0.7.4
-go install github.com/h4-labs/agentir/cmd/agentir@v0.6.2
+go install github.com/h4-labs/agentir/cmd/agentir@v0.7.0
 go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.4.2
 go install github.com/h4-labs/asar-census/cmd/asar-census@v0.2.1
 go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.1
