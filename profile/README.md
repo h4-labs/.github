@@ -8,7 +8,7 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 |---|---|---|
 | [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.4.2` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action; legacy IPv4 + NAT64/reserved SSRF blocking, double-encoded path rejection, Claude/Cursor/OpenCode/Kiro/Trae/AmazonQ discovery) and runtime middleware (Go + TypeScript). |
 | [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.4` | Offline single-binary Go scanner and inline runtime security proxy for MCP servers. Discovers Claude/Cursor/VS Code/Codex/Windsurf/OpenCode/Kiro/Trae/AmazonQ configs and `SKILL.md` files, hardens JSON-RPC framing, blocks shorthand IPv4/NAT64 SSRF, rug-pulls/injection/toxic flows, and emits hash-chained OCSF 1.3 + Sigma v2 telemetry. |
-| [`casegraph`](https://github.com/h4-labs/casegraph) | `v0.1.0` | Pure-Go (`CGO_ENABLED=0`) local dual-graph evidence workbench over SQLite WAL (`modernc.org/sqlite`) with embedded loopback UI (`go:embed`, zero CDN). Enforces anchored-fact SQLite `CHECK` constraints, zero raw secret storage, tamper-evident `verify`, SARIF/DOT/Markdown exports, and 8 embedded YAML skills (`builtin-inventory`, `agentir`, `asar-census`, `betterleaks`, `gitleaks`, `zizmor`, `hayabusa`, `tshark`) plus open `casegraph-jsonl` extension format. |
+| [`casegraph`](https://github.com/h4-labs/casegraph) | `v0.2.0` | Pure-Go (`CGO_ENABLED=0`) local dual-graph evidence workbench & cross-tool correlation engine over SQLite WAL (`modernc.org/sqlite`) with embedded loopback UI (`go:embed`, zero CDN). Enforces anchored-fact `CHECK` invariants and canonical 12-hex `secret_fp` redaction; composes `builtin-inventory`, `agentir`, `asar-census`, `betterleaks`, `gitleaks`, `zizmor`, `hayabusa`, `tshark`, `yara`, `mcp-diff`, and `ocsf-jsonl` (`agenttap`); runs YAML correlation rules (`CORR-001..006`), MITRE ATT&CK mapping, `timeline`, `diff`, `verify`, and OCSF 1.3 / SARIF 2.1.0 / DOT / Markdown exports. |
 | [`agentir`](https://github.com/h4-labs/agentir) | `v0.8.0` | Offline pure-Go (`CGO_ENABLED=0`) `leakcheck` credential scanner (**237 rules**, incl. 218 MIT Gitleaks + entropy + `--repo` git-history correlation) & SQLite3/WAL/freelist/rollback-journal carver for 18 AI coding agent ecosystems. |
 | [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.2.4` | Pure-Go (`CGO_ENABLED=0`), zero-dependency Electron fuse wire & `app.asar` security auditor (Linux/Windows/macOS `Electron Framework`/reverse-DNS/renamed `.bin`), plus [27-app 2026 Electron Fuse Scorecard](https://github.com/h4-labs/asar-census/blob/main/docs/electron-scorecard-2026-12.md) (**27/27 decoded**; 4/27 fully hardened). |
 | [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.3.1` | Zero-dependency pure-Go (`CGO_ENABLED=0`) snapshot & rug-pull drift auditor for MCP Registry manifests, local client configs, and `tools/list` schemas (`MCP-DIFF-001..010`, canonical SHA-256 hashing, default-port scheme downgrade detection, rune-safe truncation, GitHub Action, SARIF 2.1.0), plus [25,000-server MCP Registry census](https://github.com/h4-labs/mcp-diff/blob/main/docs/registry-census-2026-12.md). |
@@ -26,7 +26,7 @@ scoop bucket add h4-labs https://github.com/h4-labs/scoop-bucket
 scoop install h4-labs/casegraph h4-labs/agenttap h4-labs/agentir h4-labs/mcpguard h4-labs/asar-census h4-labs/mcp-diff
 
 # Go
-go install github.com/h4-labs/casegraph/cmd/casegraph@v0.1.0
+go install github.com/h4-labs/casegraph/cmd/casegraph@v0.2.0
 go install github.com/h4-labs/agenttap/cmd/agenttap@v0.7.4
 go install github.com/h4-labs/agentir/cmd/agentir@v0.8.0
 go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.4.2
@@ -34,7 +34,10 @@ go install github.com/h4-labs/asar-census/cmd/asar-census@v0.2.4
 go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.1
 ```
 
-## Merged Upstream Contributions (35)
+## Merged Upstream Contributions (37)
+
+- [`caddyserver/certmagic#458`](https://github.com/caddyserver/certmagic/pull/458) — Strip `..` after `safeKeyRE` in `KeyBuilder.Safe` so removed chars cannot coalesce (Go).
+- [`MISP/misp-objects#633`](https://github.com/MISP/misp-objects/pull/633) — Add `mcp-server` object template (`objects/mcp-server/definition.json`).
 
 - [`Velocidex/velociraptor#5232`](https://github.com/Velocidex/velociraptor/pull/5232) — MCP error propagation, `uint64` precision, and form elicitation validation (Go).
 - [`Velocidex/velociraptor#5284`](https://github.com/Velocidex/velociraptor/pull/5284) — Add cross-platform `Generic.Applications.AICodingAgents` artifact (`MCPServers` with redacted secret values + `Artifacts` inventory and golden test).
@@ -74,7 +77,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.1
 
 *(Also cherry-picked and merged upstream by maintainer in [`lestrrat-go/jwx#2514`](https://github.com/lestrrat-go/jwx/pull/2514) via `#2515`/`#2518`.)*
 
-## Open Upstream Security PRs (53 Code/Rule/Schema)
+## Open Upstream Security PRs (50 Code/Rule/Schema)
 
 ### Supply Chain, Signing & Policy
 - [`BaaRai/ARTEX#2029`](https://github.com/BaaRai/ARTEX/pull/2029) — Add offline `electron-fuses` hardening checker skill (Python stdlib, 13 unit tests; zero target execution or network calls).
@@ -104,7 +107,6 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.1
 - [`smallstep/pkcs7#71`](https://github.com/smallstep/pkcs7/pull/71) — Bound definite-length BER children to parent content slice (Go).
 - [`zmap/zcrypto#563`](https://github.com/zmap/zcrypto/pull/563) — Return errors instead of panicking on empty revocation URL slices in `verifier` (Go).
 - [`go-ldap/ldap#670`](https://github.com/go-ldap/ldap/pull/670) — Fix `foldRune` to return the canonical rune across `SimpleFold` cycles (Go).
-- [`caddyserver/certmagic#458`](https://github.com/caddyserver/certmagic/pull/458) — Strip `..` after `safeKeyRE` in `KeyBuilder.Safe` so removed chars cannot coalesce (Go; approved, 6/6 CI green).
 - [`cloudflare/gokey#92`](https://github.com/cloudflare/gokey/pull/92) — Reject short seeds in `unwrapSeed` instead of panicking on `seed[:12]` (Go).
 - [`certbot/josepy#295`](https://github.com/certbot/josepy/pull/295) — Raise `DeserializationError` on malformed `JWS.from_json` inputs (Python).
 - [`cloudflare/cfssl#1481`](https://github.com/cloudflare/cfssl/pull/1481) — Fix nil `*net.IPNet` entries, short-slice panics, and non-canonical IPv6 keys in `whitelist` `UnmarshalJSON` (Go).
@@ -115,9 +117,7 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.1
 ### DFIR, Threat Intelligence & Detection
 - [`oasis-open/cti-python-stix2#651`](https://github.com/oasis-open/cti-python-stix2/pull/651) — Anchor full MD6 digest alternation in `check_hash` (Python).
 - [`MISP/PyMISP#1534`](https://github.com/MISP/PyMISP/pull/1534) — Parse `;base64` only in the metadata header of `DataURLObject` (Python).
-- [`MISP/misp-objects#633`](https://github.com/MISP/misp-objects/pull/633) — Add `mcp-server` object template (`objects/mcp-server/definition.json`).
 - [`VirusTotal/vt-py#236`](https://github.com/VirusTotal/vt-py/pull/236) — Honor resume cursor offset, `limit=0`, and empty pages in `Iterator` (Python).
-- [`WithSecureOpenSource/chainsaw#253`](https://github.com/WithSecureOpenSource/chainsaw/pull/253) — Interpret `--from`/`--to` in local timezone when `--local` is set in `search` and `hunt` (Rust).
 - [`decalage2/oletools#903`](https://github.com/decalage2/oletools/pull/903) — Eliminate quadratic ReDoS in `msodde` CSV/XML DDE matching (`#875`, Python).
 - [`chainguard-dev/malcontent#1881`](https://github.com/chainguard-dev/malcontent/pull/1881) — Add Azure, Oracle Cloud, Alibaba Cloud, and DigitalOcean `discover/cloud` metadata YARA rules (`#1813`).
 - [`falcosecurity/rules#414`](https://github.com/falcosecurity/rules/pull/414) — Expand `Contact cloud metadata service from container` to cover ECS, Alibaba Cloud, and IPv6 IMDS endpoints.
