@@ -8,6 +8,7 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 |---|---|---|
 | [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.4.2` | Zero-dependency MCP security scanner (CLI, SARIF 2.1.0, GitHub Action; legacy IPv4 + NAT64/reserved SSRF blocking, double-encoded path rejection, Claude/Cursor/OpenCode/Kiro/Trae/AmazonQ discovery) and runtime middleware (Go + TypeScript). |
 | [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.4` | Offline single-binary Go scanner and inline runtime security proxy for MCP servers. Discovers Claude/Cursor/VS Code/Codex/Windsurf/OpenCode/Kiro/Trae/AmazonQ configs and `SKILL.md` files, hardens JSON-RPC framing, blocks shorthand IPv4/NAT64 SSRF, rug-pulls/injection/toxic flows, and emits hash-chained OCSF 1.3 + Sigma v2 telemetry. |
+| [`casegraph`](https://github.com/h4-labs/casegraph) | `v0.1.0` | Pure-Go (`CGO_ENABLED=0`) local dual-graph evidence workbench over SQLite WAL (`modernc.org/sqlite`) with embedded loopback UI (`go:embed`, zero CDN). Enforces anchored-fact SQLite `CHECK` constraints, zero raw secret storage, tamper-evident `verify`, SARIF/DOT/Markdown exports, and 8 embedded YAML skills (`builtin-inventory`, `agentir`, `asar-census`, `betterleaks`, `gitleaks`, `zizmor`, `hayabusa`, `tshark`) plus open `casegraph-jsonl` extension format. |
 | [`agentir`](https://github.com/h4-labs/agentir) | `v0.8.0` | Offline pure-Go (`CGO_ENABLED=0`) `leakcheck` credential scanner (**237 rules**, incl. 218 MIT Gitleaks + entropy + `--repo` git-history correlation) & SQLite3/WAL/freelist/rollback-journal carver for 18 AI coding agent ecosystems. |
 | [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.2.4` | Pure-Go (`CGO_ENABLED=0`), zero-dependency Electron fuse wire & `app.asar` security auditor (Linux/Windows/macOS `Electron Framework`/reverse-DNS/renamed `.bin`), plus [27-app 2026 Electron Fuse Scorecard](https://github.com/h4-labs/asar-census/blob/main/docs/electron-scorecard-2026-12.md) (**27/27 decoded**; 4/27 fully hardened). |
 | [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.3.1` | Zero-dependency pure-Go (`CGO_ENABLED=0`) snapshot & rug-pull drift auditor for MCP Registry manifests, local client configs, and `tools/list` schemas (`MCP-DIFF-001..010`, canonical SHA-256 hashing, default-port scheme downgrade detection, rune-safe truncation, GitHub Action, SARIF 2.1.0), plus [25,000-server MCP Registry census](https://github.com/h4-labs/mcp-diff/blob/main/docs/registry-census-2026-12.md). |
@@ -18,13 +19,14 @@ Defensive security, runtime telemetry, and DFIR engineering maintained by [@h4se
 ```bash
 # Homebrew (macOS / Linux)
 brew tap h4-labs/tap
-brew install agenttap agentir mcpguard asar-census mcp-diff
+brew install casegraph agenttap agentir mcpguard asar-census mcp-diff
 
 # Scoop (Windows)
 scoop bucket add h4-labs https://github.com/h4-labs/scoop-bucket
-scoop install h4-labs/agenttap h4-labs/agentir h4-labs/mcpguard h4-labs/asar-census h4-labs/mcp-diff
+scoop install h4-labs/casegraph h4-labs/agenttap h4-labs/agentir h4-labs/mcpguard h4-labs/asar-census h4-labs/mcp-diff
 
 # Go
+go install github.com/h4-labs/casegraph/cmd/casegraph@v0.1.0
 go install github.com/h4-labs/agenttap/cmd/agenttap@v0.7.4
 go install github.com/h4-labs/agentir/cmd/agentir@v0.8.0
 go install github.com/h4-labs/mcpguard/cmd/mcpguard@v0.4.2
@@ -72,9 +74,10 @@ go install github.com/h4-labs/mcp-diff/cmd/mcp-diff@v0.3.1
 
 *(Also cherry-picked and merged upstream by maintainer in [`lestrrat-go/jwx#2514`](https://github.com/lestrrat-go/jwx/pull/2514) via `#2515`/`#2518`.)*
 
-## Open Upstream Security PRs (51 Code/Rule/Schema)
+## Open Upstream Security PRs (53 Code/Rule/Schema)
 
 ### Supply Chain, Signing & Policy
+- [`BaaRai/ARTEX#2029`](https://github.com/BaaRai/ARTEX/pull/2029) — Add offline `electron-fuses` hardening checker skill (Python stdlib, 13 unit tests; zero target execution or network calls).
 - [`rustsec/rustsec#1814`](https://github.com/rustsec/rustsec/pull/1814) — Emit matching SARIF rule ID for `WarningKind::Notice` warnings without an advisory (Rust).
 - [`sigstore/sigstore-rs#682`](https://github.com/sigstore/sigstore-rs/pull/682) — Enforce `digitalSignature` KeyUsage bit in `verify_key_usages` (Rust).
 - [`sigstore/sigstore-go#748`](https://github.com/sigstore/sigstore-go/pull/748) — Guard nil entry and inclusion proof fields in `pkg/tlog` (Go).
