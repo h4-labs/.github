@@ -7,7 +7,7 @@ Open-source defensive security and DFIR tools maintained by [@h4sec](https://git
 | Repository | Release | What It Does |
 |---|---|---|
 | [`agentir`](https://github.com/h4-labs/agentir) | `v0.8.1` | Find deleted API keys still surviving inside Cursor, Claude Code, Codex, and 15 other AI coding agents' SQLite/WAL history (`leakcheck --repo .`, zero raw secrets printed). |
-| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.2.4` | Offline Electron fuse wire and `app.asar` auditor ([27-app 2026 Electron Fuse Scorecard](https://github.com/h4-labs/asar-census/blob/main/docs/electron-scorecard-2026-12.md): 15/27 keep `RunAsNode` on, 16/27 keep `NODE_OPTIONS` on). |
+| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.2.4` | Offline Electron fuse wire and `app.asar` auditor ([interactive 27-app scorecard](https://h4-labs.github.io/asar-census/): 15/27 keep `RunAsNode` on, 16/27 keep `NODE_OPTIONS` on). |
 
 ## Other Tools & Research
 
@@ -15,7 +15,7 @@ Open-source defensive security and DFIR tools maintained by [@h4sec](https://git
 |---|---|---|
 | [`casegraph`](https://github.com/h4-labs/casegraph) | `v0.8.4` | Local SQLite WAL correlation workbench unifying 19 DFIR/AppSec/cloud formats ([static demo](https://h4-labs.github.io/casegraph/workbench/)). |
 | [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.5` | Offline MCP config / `SKILL.md` scanner and local `stdio`/HTTP guard proxy (OCSF 1.3 + Sigma v2). |
-| [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.3.1` | Offline MCP snapshot drift auditor + [25,000-server MCP Registry census](https://github.com/h4-labs/mcp-diff/blob/main/docs/registry-census-2026-12.md). |
+| [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.3.1` | Offline MCP snapshot drift auditor + [exhaustive 103,983-server MCP Registry census](https://github.com/h4-labs/mcp-diff/blob/main/docs/registry-census-full-2026-12.md) (`0.97%` OCI digest-pinned). |
 | [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.4.2` | Companion Go + TypeScript MCP static scanner and runtime middleware. |
 
 ## Install
