@@ -6,9 +6,9 @@ Open-source defensive security and DFIR tools maintained by [@h4sec](https://git
 
 | Repository | Release | What It Does |
 |---|---|---|
-| [`agentir`](https://github.com/h4-labs/agentir) | `v0.8.1` | Find deleted API keys still surviving inside Cursor, Claude Code, Codex, and 15 other AI coding agents' SQLite/WAL history (`leakcheck --repo .`, zero raw secrets printed). |
-| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.2.4` | Offline Electron fuse wire and `app.asar` auditor ([interactive 49-app scorecard](https://h4-labs.github.io/asar-census/): 32/49 keep `RunAsNode` on, 33/49 keep `NODE_OPTIONS` on, only 6/49 hardened). |
-| [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.3.1` | Offline MCP snapshot drift auditor + [interactive 103,983-server MCP Registry census](https://h4-labs.github.io/mcp-diff/) (`0.97%` OCI digest-pinned). |
+| [`agentir`](https://github.com/h4-labs/agentir) | `v0.8.1` | Find deleted API keys still surviving inside Cursor, Claude Code, Codex, and 15 other AI coding agents' SQLite/WAL history (`leakcheck --repo .` / `--format attest`, zero raw secrets printed; `18 ms`, `0` SHA FPs across `1.97 MB` source audit). |
+| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.2.4` | Offline Electron fuse wire and `app.asar` auditor + SVG `badge` grades ([interactive 67-app scorecard](https://h4-labs.github.io/asar-census/): `47/67` keep `RunAsNode` on, `45/67` keep `NODE_OPTIONS` on, only `6/67` hardened). |
+| [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.3.1` | Offline MCP config/snapshot auditor (`audit`) and drift detector (`diff`) + [interactive 103,983-server MCP Registry census](https://h4-labs.github.io/mcp-diff/) (`0.97%` OCI digest-pinned, `1.49%` excl. top bulk publisher). |
 
 ## Other Tools & Research
 
@@ -43,7 +43,7 @@ Highlights from repeat contributions across DFIR and security projects (full his
 - [`Yamato-Security/hayabusa#1996`](https://github.com/Yamato-Security/hayabusa/pull/1996) & [`#1997`](https://github.com/Yamato-Security/hayabusa/pull/1997) — Zero-clone record matching and compiled Channel/EventID gating (Rust, merged).
 - [`open-policy-agent/opa#9822`](https://github.com/open-policy-agent/opa/pull/9822) — Include algorithm in `io_jwt` inter-query cache key (merged).
 - [`caddyserver/certmagic#458`](https://github.com/caddyserver/certmagic/pull/458), [`dexidp/dex#5303`](https://github.com/dexidp/dex/pull/5303), [`cedar-policy/cedar-go#224`](https://github.com/cedar-policy/cedar-go/pull/224), [`MISP/misp-objects#633`](https://github.com/MISP/misp-objects/pull/633) — Security and schema fixes (merged).
-- [`projectdiscovery/*`](https://github.com/pulls?q=is%3Apr+author%3Ah4sec+org%3Aprojectdiscovery+is%3Amerged) — 12 merged Go fixes across `httpx`, `tlsx`, `naabu`, `rawhttp`, `mapcidr`, `urlfinder`, `utils`, `retryabledns`, `vulnx`, `asnmap`, `dsl`, `fastdialer`.
+- [`projectdiscovery/*`](https://github.com/pulls?q=is%3Apr+author%3Ah4sec+org%3Aprojectdiscovery+is%3Amerged) — 13 merged Go fixes across `nuclei`, `httpx`, `tlsx`, `naabu`, `rawhttp`, `mapcidr`, `urlfinder`, `utils`, `retryabledns`, `vulnx`, `asnmap`, `dsl`, `fastdialer`.
 
 ## Security Reporting
 
