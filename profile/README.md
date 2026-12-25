@@ -6,12 +6,12 @@ Open-source defensive security and DFIR tools maintained by [@h4sec](https://git
 
 | Repository | Release | What It Does |
 |---|---|---|
-| [`agentir`](https://github.com/h4-labs/agentir) | `v0.8.1` (`v0.9.0` pending) | Offline credential-leak scanner (`leakcheck --repo .` / fail-closed `--format attest`) and pure-Go SQLite3/WAL/freelist/journal carver covering 17 AI coding agent collector groups (zero raw secrets printed). |
-| [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.5` (`v0.8.0` pending) | Offline MCP config / `SKILL.md` scanner and local `stdio`/HTTP guard proxy (schema pinning, read-only SQL/CLI/roots guards, OCSF 1.3 + Sigma v2). |
-| [`casegraph`](https://github.com/h4-labs/casegraph) | `v0.8.4` (`v0.9.0` pending) | Local SQLite WAL correlation workbench unifying 19 DFIR/AppSec/cloud formats ([static demo](https://h4-labs.github.io/casegraph/workbench/)). |
-| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.2.4` (`v0.3.0` pending) | Offline Electron fuse wire and `app.asar` auditor + SVG `badge` + `--format fix` ([interactive 110-app scorecard](https://h4-labs.github.io/asar-census/): `81/110` keep `RunAsNode` on, `12/110` hardened; patched-only `n=73`: `11/73`). |
-| [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.3.1` (`v0.4.0` pending) | Offline MCP config/snapshot auditor (`audit`) and drift detector (`diff`) + [interactive MCP Registry census](https://h4-labs.github.io/mcp-diff/) (`103,983 → 105,145` servers over 25h; `31/3,014` [`1.03%`] OCI refs pinned). |
-| [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.4.2` (`v0.5.0` pending) | Companion Go + TypeScript MCP static scanner and runtime middleware. |
+| [`agentir`](https://github.com/h4-labs/agentir) | `v0.9.0` | Offline credential-leak scanner (`leakcheck --repo .` / fail-closed `--format attest`) and pure-Go SQLite3/WAL/freelist/journal carver covering 17 AI coding agent collector groups (19 agent names; zero raw secrets printed). |
+| [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.8.0` | Offline MCP config / `SKILL.md` scanner and local `stdio`/HTTP guard proxy (schema pinning, read-only SQL/CLI/roots guards, OCSF 1.3 + Sigma v2). |
+| [`casegraph`](https://github.com/h4-labs/casegraph) | `v0.9.0` | Local SQLite WAL correlation workbench unifying 19 DFIR/AppSec/cloud formats ([static demo](https://h4-labs.github.io/casegraph/workbench/)). |
+| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.3.0` | Offline Electron fuse wire and `app.asar` auditor + SVG `badge` + `--format fix` ([interactive 110-app scorecard](https://h4-labs.github.io/asar-census/): `81/110` keep `RunAsNode` on, `12/110` hardened; patched-only `n=73`: `11/73`). |
+| [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.4.0` | Offline MCP config/snapshot auditor (`audit`) and drift detector (`diff`) + [interactive MCP Registry census](https://h4-labs.github.io/mcp-diff/) (`103,983 → 105,145` servers over 25h; `31/3,014` [`1.03%`] OCI refs pinned). |
+| [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.5.0` | Companion Go + TypeScript MCP static scanner and runtime middleware. |
 
 ## Install
 
@@ -23,6 +23,9 @@ brew install agentir agenttap asar-census mcp-diff casegraph
 # Scoop (Windows)
 scoop bucket add h4-labs https://github.com/h4-labs/scoop-bucket
 scoop install h4-labs/agentir h4-labs/agenttap h4-labs/asar-census h4-labs/mcp-diff h4-labs/casegraph
+
+# Verify SLSA build provenance on any downloaded release binary
+gh attestation verify <binary> --owner h4-labs
 ```
 
 ## Selected Upstream Contributions
