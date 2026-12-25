@@ -6,23 +6,24 @@ Open-source defensive security and DFIR tools maintained by [@h4sec](https://git
 
 | Repository | Release | What It Does |
 |---|---|---|
-| [`agentir`](https://github.com/h4-labs/agentir) | `v0.9.0` | Offline credential-leak scanner (`leakcheck --repo .` / fail-closed `--format attest`) and pure-Go SQLite3/WAL/freelist/journal carver covering 17 AI coding agent collector groups (19 agent names; zero raw secrets printed). |
+| [`bundletrace`](https://github.com/h4-labs/bundletrace) | `v0.2.0` | Offline deterministic Rust (`oxc 0.164.0`) analyzer for JS bundles, sourcemaps, Electron `.asar`, `.vsix`/`.crx` extensions, PE/Mach-O/ELF/WASM sidecars, and passive `.har` captures emitting CycloneDX 1.7 (SBOM+SaaS-BOM+CBOM), OpenAPI 3.1, CLI/MCP contracts, offline CVE checks (`audit-cve`), multiset diffs, SARIF 2.1.0, and zero-CDN HTML ([83-artifact OSS corpus + 8 release diffs](https://h4-labs.github.io/bundletrace/): `657.32 MiB`, `10,954` JS files in `20.33 s`). |
+| [`agentir`](https://github.com/h4-labs/agentir) | `v0.9.0` | Offline credential-leak scanner (`leakcheck`, 19/19 AI coding agents, `531.28 MB/s`) and pure-Go SQLite3/WAL/freelist/journal carver with wire-vs-disk reconciliation (zero raw secrets printed). |
 | [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.8.0` | Offline MCP config / `SKILL.md` scanner and local `stdio`/HTTP guard proxy (schema pinning, read-only SQL/CLI/roots guards, OCSF 1.3 + Sigma v2). |
-| [`casegraph`](https://github.com/h4-labs/casegraph) | `v0.9.0` | Local SQLite WAL correlation workbench unifying 19 DFIR/AppSec/cloud formats ([static demo](https://h4-labs.github.io/casegraph/workbench/)). |
-| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.3.0` | Offline Electron fuse wire and `app.asar` auditor + SVG `badge` + `--format fix` ([interactive 110-app scorecard](https://h4-labs.github.io/asar-census/): `81/110` keep `RunAsNode` on, `12/110` hardened; patched-only `n=73`: `11/73`). |
-| [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.4.0` | Offline MCP config/snapshot auditor (`audit`) and drift detector (`diff`) + [interactive MCP Registry census](https://h4-labs.github.io/mcp-diff/) (`103,983 → 105,145` servers over 25h; `31/3,014` [`1.03%`] OCI refs pinned). |
+| [`casegraph`](https://github.com/h4-labs/casegraph) | `v0.9.0` | Local SQLite WAL correlation workbench unifying 19 DFIR/AppSec/cloud formats and 10 exports ([static demo](https://h4-labs.github.io/casegraph/workbench/)). |
+| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.3.0` | Offline Electron fuse v1, Mach-O `LC_CODE_SIGNATURE`/entitlements, and Windows PE Authenticode auditor ([interactive 133-build scorecard](https://h4-labs.github.io/asar-census/): `1/44` pass all 3-OS checks). |
+| [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.4.0` | Offline MCP config/snapshot auditor and drift detector + [interactive MCP Registry 3-point census](https://h4-labs.github.io/mcp-diff/) (`103,983 -> 105,145 -> 105,422` servers over 31.3h; `31/3,025` [`1.02%`] OCI refs pinned; `14` common servers shifted `remote_hosts` in 6.3h). |
 | [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.5.0` | Companion Go + TypeScript MCP static scanner and runtime middleware. |
 
 ## Install
 
 ```bash
-# Homebrew (macOS / Linux)
+# Homebrew (macOS / Linux; bundletrace currently publishes Linux x86_64)
 brew tap h4-labs/tap
-brew install agentir agenttap asar-census mcp-diff casegraph
+brew install agentir agenttap asar-census mcp-diff casegraph mcpguard bundletrace
 
 # Scoop (Windows)
 scoop bucket add h4-labs https://github.com/h4-labs/scoop-bucket
-scoop install h4-labs/agentir h4-labs/agenttap h4-labs/asar-census h4-labs/mcp-diff h4-labs/casegraph
+scoop install h4-labs/bundletrace h4-labs/agentir h4-labs/agenttap h4-labs/asar-census h4-labs/mcp-diff h4-labs/casegraph h4-labs/mcpguard
 
 # Verify SLSA build provenance on any downloaded release binary
 gh attestation verify <binary> --owner h4-labs
@@ -32,10 +33,9 @@ gh attestation verify <binary> --owner h4-labs
 
 Merged PRs across DFIR and security projects (full history on [@h4sec](https://github.com/h4sec)):
 
-- [`Velocidex/velociraptor#5284`](https://github.com/Velocidex/velociraptor/pull/5284) — Cross-platform `Generic.Applications.AICodingAgents` artifact and golden test (merged).
-- [`Velocidex/velociraptor#5232`](https://github.com/Velocidex/velociraptor/pull/5232) — MCP error propagation, `uint64` precision in `run_vql`, and elicitation validation (merged).
+- [`Velocidex/velociraptor#5284`](https://github.com/Velocidex/velociraptor/pull/5284) (`#5232`, `#5318`) — Cross-platform `Generic.Applications.AICodingAgents` artifact, MCP hardening, and bounds fixes (merged).
 - [`Velocidex/SQLiteHunter#61`](https://github.com/Velocidex/SQLiteHunter/pull/61) (`#62`–`#64`) — Cursor IDE Agent Sessions and Chromium SQLite definitions (4/4 merged).
-- [`Velocidex/evtx#48`](https://github.com/Velocidex/evtx/pull/48) & [`go-ntfs#116`](https://github.com/Velocidex/go-ntfs/pull/116) — Parser bounds and Huffman allocation guards (merged).
+- [`Velocidex/evtx#48`](https://github.com/Velocidex/evtx/pull/48) (`#49`) & [`go-ntfs#116`](https://github.com/Velocidex/go-ntfs/pull/116) (`#117`) — Parser bounds and Huffman allocation guards (merged).
 - [`EricZimmerman/KapeFiles#1145`](https://github.com/EricZimmerman/KapeFiles/pull/1145) (`#1148`–`#1152`) — `AICodingAgents` targets: Aider, Windsurf, Zed, Amp, Kiro, Goose, Continue, OpenClaw, Amazon Q, Trae (6/6 merged).
 - [`ForensicArtifacts/artifacts#697`](https://github.com/ForensicArtifacts/artifacts/pull/697)–[`#699`](https://github.com/ForensicArtifacts/artifacts/pull/699) — AI coding agent forensic artifact definitions (3/3 merged).
 - [`Yamato-Security/hayabusa#1996`](https://github.com/Yamato-Security/hayabusa/pull/1996) & [`#1997`](https://github.com/Yamato-Security/hayabusa/pull/1997) — Zero-clone record matching and compiled Channel/EventID gating (Rust, merged).
