@@ -2,37 +2,32 @@
 
 Open-source defensive security and DFIR tools maintained by [@h4sec](https://github.com/h4sec).
 
-## Flagship Tools
+## Active Tools & Research
 
 | Repository | Release | What It Does |
 |---|---|---|
-| [`agentir`](https://github.com/h4-labs/agentir) | `main` (`v0.8.1`+) | Find deleted API keys still surviving inside Cursor, Claude Code, Codex, and other AI coding agents' SQLite/WAL history (`leakcheck --repo .` / fail-closed `--format attest`, zero raw secrets printed; `18 ms`, `0` non-self-referential FPs across `264` non-test source files / `1.97 MB` from our own 6 repos). |
-| [`asar-census`](https://github.com/h4-labs/asar-census) | `main` (`v0.2.4`+) | Offline Electron fuse wire and `app.asar` auditor + SVG `badge` + `--format fix` ([interactive 67-app scorecard](https://h4-labs.github.io/asar-census/): `47/67` keep `RunAsNode` on, `45/67` keep `NODE_OPTIONS` on, `6/67` hardened; patched-only `n=46`: `6/46`). |
-| [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `main` (`v0.3.1`+) | Offline MCP config/snapshot auditor (`audit`) and drift detector (`diff`) + [interactive 103,983-server MCP Registry census](https://h4-labs.github.io/mcp-diff/) (`29/2,990` [`0.97%`] OCI refs pinned; `29/1,943` [`1.49%`] excl. top bulk publisher). |
-
-## Other Tools & Research
-
-| Repository | Release | Scope |
-|---|---|---|
-| [`casegraph`](https://github.com/h4-labs/casegraph) | `v0.8.4` | Local SQLite WAL correlation workbench unifying 19 DFIR/AppSec/cloud formats ([static demo](https://h4-labs.github.io/casegraph/workbench/)). |
-| [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.5` | Offline MCP config / `SKILL.md` scanner and local `stdio`/HTTP guard proxy (OCSF 1.3 + Sigma v2). |
-| [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.4.2` | Companion Go + TypeScript MCP static scanner and runtime middleware. |
+| [`agentir`](https://github.com/h4-labs/agentir) | `v0.8.1` (`v0.9.0` pending) | Offline credential-leak scanner (`leakcheck --repo .` / fail-closed `--format attest`) and pure-Go SQLite3/WAL/freelist/journal carver covering 17 AI coding agent collector groups (zero raw secrets printed). |
+| [`agenttap`](https://github.com/h4-labs/agenttap) | `v0.7.5` (`v0.8.0` pending) | Offline MCP config / `SKILL.md` scanner and local `stdio`/HTTP guard proxy (schema pinning, read-only SQL/CLI/roots guards, OCSF 1.3 + Sigma v2). |
+| [`casegraph`](https://github.com/h4-labs/casegraph) | `v0.8.4` (`v0.9.0` pending) | Local SQLite WAL correlation workbench unifying 19 DFIR/AppSec/cloud formats ([static demo](https://h4-labs.github.io/casegraph/workbench/)). |
+| [`asar-census`](https://github.com/h4-labs/asar-census) | `v0.2.4` (`v0.3.0` pending) | Offline Electron fuse wire and `app.asar` auditor + SVG `badge` + `--format fix` ([interactive 110-app scorecard](https://h4-labs.github.io/asar-census/): `81/110` keep `RunAsNode` on, `12/110` hardened; patched-only `n=73`: `11/73`). |
+| [`mcp-diff`](https://github.com/h4-labs/mcp-diff) | `v0.3.1` (`v0.4.0` pending) | Offline MCP config/snapshot auditor (`audit`) and drift detector (`diff`) + [interactive MCP Registry census](https://h4-labs.github.io/mcp-diff/) (`103,983 → 105,145` servers over 25h; `31/3,014` [`1.03%`] OCI refs pinned). |
+| [`mcpguard`](https://github.com/h4-labs/mcpguard) | `v0.4.2` (`v0.5.0` pending) | Companion Go + TypeScript MCP static scanner and runtime middleware. |
 
 ## Install
 
 ```bash
 # Homebrew (macOS / Linux)
 brew tap h4-labs/tap
-brew install agentir asar-census
+brew install agentir agenttap asar-census mcp-diff casegraph
 
 # Scoop (Windows)
 scoop bucket add h4-labs https://github.com/h4-labs/scoop-bucket
-scoop install h4-labs/agentir h4-labs/asar-census
+scoop install h4-labs/agentir h4-labs/agenttap h4-labs/asar-census h4-labs/mcp-diff h4-labs/casegraph
 ```
 
 ## Selected Upstream Contributions
 
-Highlights from repeat contributions across DFIR and security projects (full history on [@h4sec](https://github.com/h4sec)):
+Merged PRs across DFIR and security projects (full history on [@h4sec](https://github.com/h4sec)):
 
 - [`Velocidex/velociraptor#5284`](https://github.com/Velocidex/velociraptor/pull/5284) — Cross-platform `Generic.Applications.AICodingAgents` artifact and golden test (merged).
 - [`Velocidex/velociraptor#5232`](https://github.com/Velocidex/velociraptor/pull/5232) — MCP error propagation, `uint64` precision in `run_vql`, and elicitation validation (merged).
@@ -43,8 +38,11 @@ Highlights from repeat contributions across DFIR and security projects (full his
 - [`Yamato-Security/hayabusa#1996`](https://github.com/Yamato-Security/hayabusa/pull/1996) & [`#1997`](https://github.com/Yamato-Security/hayabusa/pull/1997) — Zero-clone record matching and compiled Channel/EventID gating (Rust, merged).
 - [`open-policy-agent/opa#9822`](https://github.com/open-policy-agent/opa/pull/9822) — Include algorithm in `io_jwt` inter-query cache key (merged).
 - [`caddyserver/certmagic#458`](https://github.com/caddyserver/certmagic/pull/458), [`dexidp/dex#5303`](https://github.com/dexidp/dex/pull/5303), [`cedar-policy/cedar-go#224`](https://github.com/cedar-policy/cedar-go/pull/224), [`MISP/misp-objects#633`](https://github.com/MISP/misp-objects/pull/633) — Security and schema fixes (merged).
-- [`projectdiscovery/*`](https://github.com/pulls?q=is%3Apr+author%3Ah4sec+org%3Aprojectdiscovery+is%3Amerged) — 13 merged Go fixes across `nuclei`, `httpx`, `tlsx`, `naabu`, `rawhttp`, `mapcidr`, `urlfinder`, `utils`, `retryabledns`, `vulnx`, `asnmap`, `dsl`, `fastdialer`.
-- [`BaaRai/ARTEX#2029`](https://github.com/BaaRai/ARTEX/pull/2029) — Offline `electron-fuses` hardening checker skill with discovery-cap reporting (merged).
+- [`projectdiscovery/*`](https://github.com/search?q=is%3Apr+author%3Ah4sec+org%3Aprojectdiscovery+is%3Amerged&type=pullrequests) — 13 merged Go fixes across `nuclei`, `httpx`, `tlsx`, `naabu`, `rawhttp`, `mapcidr`, `urlfinder`, `utils`, `retryabledns`, `vulnx`, `asnmap`, `dsl`, `fastdialer`.
+
+## Status & Limitations
+
+All `h4-labs` tools are pre-1.0 (`v0.x`) and tested against synthetic fixtures plus the cited public datasets (`EVTX-ATTACK-SAMPLES`, public OSS Electron release archives, and the official MCP Registry API). See each repository's `README.md` and `SECURITY.md` for scope limits before production deployment.
 
 ## Security Reporting
 
