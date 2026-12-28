@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible non-security defect
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security vulnerabilities, use **Security -> Report a vulnerability** instead of opening a public issue.
+  - type: input
+    id: version
+    attributes:
+      label: Version / Commit SHA
+      placeholder: v0.x.y or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS and Runtime
+      placeholder: e.g. Linux amd64, macOS arm64, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      description: Commands, flags, and minimal synthetic input that reproduce the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Observed vs Expected Behavior
+    validations:
+      required: true
