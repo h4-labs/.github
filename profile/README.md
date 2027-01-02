@@ -44,11 +44,11 @@ Every tool runs offline as a single native binary — several also compile to ze
 ```bash
 # Homebrew (macOS / Linux)
 brew tap h4-labs/tap
-brew install bloodray bloodtrap agentir agenttap bundletrace blood-evtx blood-pcap blood-yara blood-sbom blood-hunt
+brew install bloodray bloodtrap refract agentir agenttap bundletrace bpfguard capguard blood-evtx blood-pcap blood-yara blood-sbom blood-hunt
 
 # Scoop (Windows)
 scoop bucket add h4-labs https://github.com/h4-labs/scoop-bucket
-scoop install h4-labs/bundletrace h4-labs/agentir h4-labs/agenttap
+scoop install h4-labs/refract h4-labs/bundletrace h4-labs/bpfguard h4-labs/capguard h4-labs/agentir h4-labs/agenttap
 
 # Verify SLSA provenance on any release binary
 gh attestation verify <binary> --owner h4-labs
